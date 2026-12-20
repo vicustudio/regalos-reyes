@@ -8,6 +8,12 @@ function amazonLink(query) {
   return AFFILIATE_TAG ? url + "&tag=" + encodeURIComponent(AFFILIATE_TAG) : url;
 }
 
+// Slug de la página propia del producto: minúsculas, sin tildes ni espacios.
+// Debe coincidir con el slugify de build-pages.py.
+function slugify(name) {
+  return name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
 // Precio: 1 = menos de 25€, 2 = 25-50€, 3 = 50-100€, 4 = más de 100€
 // Comisión orientativa Amazon.es: moda 6%, hogar/libros 5%, belleza/deporte 4%, resto 3%, videojuegos 1%
 const PRODUCTS = [
@@ -42,10 +48,42 @@ const PRODUCTS = [
   { name: "Vela aromática Marshmallow / de invierno", img: "images/29.jpg", badge: "Última hora", cat: "hogar", price: 1, priceLabel: "Menos de 25 €", for: ["madre","pareja","amigo"], tags: ["hogar"], why: "Las velas festivas subieron un 335% en búsquedas este año.", query: "vela aromatica invierno marshmallow" },
   { name: "Agenda Moleskine 2027", img: "images/30.jpg", badge: "Última hora", cat: "hogar", price: 1, priceLabel: "Menos de 25 €", for: ["pareja","amigo","madre","padre"], tags: ["lectura","hogar"], why: "Para empezar el año organizado, un clásico.", query: "Agenda Moleskine 2027" },
   { name: "Libro 'La hora antes del alba', Isabel Allende", img: "images/31.jpg", cat: "hogar", price: 1, priceLabel: "Menos de 25 €", for: ["madre","abuelos","pareja"], tags: ["lectura"], why: "Ganadora del Premio Planeta 2026.", query: "La hora antes del alba Isabel Allende libro" },
+  { name: "Mancuernas ajustables 2 en 1", img: "https://cdn.shopify.com/s/files/1/0787/2767/6171/files/haltere-ironflex-compress-1.jpg?v=1743830573", cat: "deporte", price: 3, priceLabel: "50-100 €", for: ["padre", "pareja", "amigo"], tags: ["deporte"], why: "Dos mancuernas en una: cambias el peso en segundos y entrenas en casa sin ocupar sitio.", query: "mancuernas ajustables" },
+  { name: "Esterilla de yoga antideslizante", img: "https://media.centrepointstores.com/i/centrepoint/162838360-162838360-LS18050121_04-2100.jpg?fmt=auto&$quality-standard$&sm=c&$prodimg-d-prt-pdp-2x$", cat: "deporte", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "pareja", "amigo"], tags: ["deporte"], why: "Grosor cómodo y agarre firme para yoga y estiramientos en casa.", query: "esterilla yoga antideslizante" },
+  { name: "Set de bandas elásticas de resistencia", img: "https://sc02.alicdn.com/kf/H68f48eca679a4204bb1d8ff519027e9ba.jpg", cat: "deporte", price: 1, priceLabel: "Menos de 25 €", for: ["pareja", "amigo", "padre"], tags: ["deporte"], why: "Cinco niveles de resistencia para entrenar fuerza en casa o de viaje.", query: "set bandas elasticas resistencia fitness" },
+  { name: "Mochila de senderismo 30 L", img: "https://benito.nl/wp-content/uploads/2025/01/f110879405d41fbfb56457a8a14957ca0a3edc15b5f130114d9983c732f34055.jpg", cat: "deporte", price: 2, priceLabel: "25-50 €", for: ["padre", "pareja", "amigo"], tags: ["deporte"], why: "Ligera, con espalda ventilada y hueco para la botella: para rutas de un día.", query: "mochila senderismo 30 litros" },
+  { name: "Cama ortopédica para perro", img: "https://i.ebayimg.com/images/g/6E0AAOSw~spfKWaD/s-l1200.jpg", cat: "mascotas", price: 2, priceLabel: "25-50 €", for: ["madre", "padre", "pareja"], tags: ["hogar"], why: "Espuma con memoria que cuida sus articulaciones y se lava fácil.", query: "cama ortopedica perro" },
+  { name: "Rascador torre para gatos", img: "https://m.media-amazon.com/images/I/51KqCteiHXL.jpg", cat: "mascotas", price: 3, priceLabel: "50-100 €", for: ["madre", "pareja"], tags: ["hogar"], why: "Torre con mirador, cuevas y rascadores: su rincón favorito en casa.", query: "rascador torre gatos" },
+  { name: "Juguete interactivo dispensador de premios para perros", img: "https://popculture.com/wp-content/uploads/sites/5/2022/02/0b7e5f76-86ab-44ac-8695-abde137f61d0.jpg", cat: "mascotas", price: 1, priceLabel: "Menos de 25 €", for: ["amigo", "pareja"], tags: ["juegos"], why: "Suelta premios mientras juega: le entretiene y le estimula la mente.", query: "juguete interactivo perro dispensador premios" },
+  { name: "Manta de actividades para bebés", img: "https://images.bauerhosting.com/affiliates/sites/12/2023/10/lupantte-baby-mat-.jpeg?auto=format&w=1440&q=80", cat: "bebes", price: 2, priceLabel: "25-50 €", for: ["nino"], tags: ["juegos"], why: "Arco con juguetes colgantes y texturas para estimular al bebé desde los primeros meses.", query: "manta actividades bebe gimnasio" },
+  { name: "Juguete de madera Montessori apilable", img: "https://r2.cs2b.com.au/products/V59-624/0.webp", cat: "bebes", price: 1, priceLabel: "Menos de 25 €", for: ["nino"], tags: ["juegos"], why: "Anillas de madera para apilar y ordenar: motricidad y concentración jugando.", query: "juguete madera montessori apilable" },
+  { name: "Cámara vigilabebés con wifi", img: "https://ae04.alicdn.com/kf/H2332f4f01e3c4c1cb3b5492475e90551B.png", cat: "bebes", price: 3, priceLabel: "50-100 €", for: ["madre", "padre"], tags: ["tech"], why: "Vigila al bebé desde el móvil, con visión nocturna y avisos de sonido.", query: "camara vigilabebes wifi" },
+  { name: "Soporte portátil ajustable para portátil", img: "https://m.media-amazon.com/images/I/61evZgfpS+L._AC_.jpg", cat: "oficina", price: 1, priceLabel: "Menos de 25 €", for: ["padre", "pareja", "amigo"], tags: ["tech"], why: "Eleva el portátil a la altura de los ojos y mejora la postura al trabajar.", query: "soporte portatil ajustable aluminio" },
+  { name: "Teclado mecánico inalámbrico", img: "https://images-na.ssl-images-amazon.com/images/I/91JDmMq2-LL.jpg", cat: "oficina", price: 3, priceLabel: "50-100 €", for: ["padre", "pareja", "amigo"], tags: ["tech"], why: "Teclas mecánicas suaves y sin cables: para trabajar y jugar con comodidad.", query: "teclado mecanico inalambrico" },
+  { name: "Lámpara de escritorio LED con carga USB", img: "https://www.lightbox-shop.de/thumbnail/f5/b2/75/1784685584/Tischleuchte_4055823033465_5_1920x1920.png", cat: "oficina", price: 2, priceLabel: "25-50 €", for: ["madre", "padre", "pareja"], tags: ["hogar"], why: "Luz regulable sin parpadeos y puerto USB para cargar el móvil mientras trabajas.", query: "lampara escritorio LED carga USB" },
+  { name: "Micrófono USB para podcast y streaming", img: "https://m.media-amazon.com/images/I/71LoWqlcHHL.jpg", cat: "musica", price: 3, priceLabel: "50-100 €", for: ["amigo", "pareja", "nino"], tags: ["tech", "musica"], why: "Sonido claro de estudio enchufando un solo cable: para podcast, vídeos y directos.", query: "microfono USB podcast streaming" },
+  { name: "Tocadiscos de vinilo con altavoces", img: "https://i.ebayimg.com/images/g/fC4AAOSwKnBksBLk/s-l1600.jpg", cat: "musica", price: 4, priceLabel: "Más de 100 €", for: ["padre", "madre", "pareja"], tags: ["musica"], why: "El vinilo vuelve a sonar en casa: tocadiscos con altavoces integrados y diseño retro.", query: "tocadiscos vinilo altavoces" },
+  { name: "Ukulele soprano para principiantes", img: "https://r2.gear4music.com/media/141/1414265/1200/preview.jpg", cat: "musica", price: 2, priceLabel: "25-50 €", for: ["nino", "amigo", "pareja"], tags: ["musica"], why: "Pequeño, ligero y fácil de aprender: el instrumento perfecto para empezar.", query: "ukulele soprano principiantes" },
+  { name: "Trípode flexible para móvil con mando", img: "https://cdn.hmv.com/r/w-640/p-webp/hmv/files/f9/f9e38316-fd6a-4570-8960-0dadf4443faa.jpg", cat: "fotografia", price: 1, priceLabel: "Menos de 25 €", for: ["pareja", "amigo", "nino"], tags: ["tech"], why: "Se engancha en cualquier sitio y dispara con mando: fotos y vídeos sin ayuda.", query: "tripode flexible movil mando" },
+  { name: "Marco de fotos digital wifi 10 pulgadas", img: "https://f.nooncdn.com/p/pzsku/Z26E619D42A37EAE2A537Z/45/1742809405/6c7efb27-c741-46b9-834f-cb47f37edee1.jpg?width=800", cat: "fotografia", price: 3, priceLabel: "50-100 €", for: ["abuelos", "madre", "padre"], tags: ["hogar"], why: "Recibe fotos desde el móvil de toda la familia: el marco que siempre está al día.", query: "marco fotos digital wifi 10 pulgadas" },
+  { name: "Mochila para cámara réflex", img: "https://i5.walmartimages.com/asr/c91e8a9c-cd5e-42c1-b64d-7ed63afc1943.f245448e76152da67e7a234f0a27c034.jpeg", cat: "fotografia", price: 2, priceLabel: "25-50 €", for: ["padre", "pareja", "amigo"], tags: ["tech"], why: "Protege la cámara y los objetivos con compartimentos acolchados y acceso rápido.", query: "mochila camara reflex" },
+  { name: "Kit de cultivo de hierbas aromáticas", img: "https://m.media-amazon.com/images/I/71Jnzyzt2YL.jpg", cat: "jardin", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "abuelos", "pareja"], tags: ["cocina", "hogar"], why: "Albahaca, perejil y menta frescos en la cocina todo el año, sin ser un experto.", query: "kit cultivo hierbas aromaticas interior" },
+  { name: "Set de herramientas de jardinería", img: "https://www.promobilliger.de/media/db/22/19/1734207769/AP892009.jpg?ts=1734207769", cat: "jardin", price: 2, priceLabel: "25-50 €", for: ["padre", "abuelos", "madre"], tags: ["hogar"], why: "Todo lo básico para el huerto y las plantas, en una bolsa que se lleva a todas partes.", query: "set herramientas jardineria" },
+  { name: "Luces solares LED para jardín (pack)", img: "https://assets.wfcdn.com/im/80393901/resize-h755-w755%5Ecompr-r85/1343/134390640/%C3%89clairage+de+sentier+%C3%A0+DEL+noir+int%C3%A9gr%C3%A9+%C3%A0+basse+tension+%C3%A0+%C3%A9nergie+solaire.jpg", cat: "jardin", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "padre", "abuelos"], tags: ["hogar"], why: "Se cargan de día y encienden solas de noche: terraza y jardín con ambiente.", query: "luces solares LED jardin pack" },
+  { name: "Mando inalámbrico para PS5", img: "https://cdn.shopify.com/s/files/1/0532/6720/2223/products/DualSense_Product_Hero_900x900_7fa1feed-e662-4856-9845-7ec35122ba9c.png?v=1653163382", badge: "★ Más vendido", cat: "videojuegos", price: 3, priceLabel: "50-100 €", for: ["nino", "pareja", "amigo"], tags: ["juegos", "tech"], why: "El mando oficial para jugar en PS5, con vibración háptica y gatillos adaptativos.", query: "mando inalambrico PS5 DualSense" },
+  { name: "Auriculares gaming con micrófono", img: "https://m.media-amazon.com/images/I/61pPRaK6AUL.jpg", cat: "videojuegos", price: 2, priceLabel: "25-50 €", for: ["nino", "amigo", "pareja"], tags: ["juegos", "musica"], why: "Sonido envolvente y micro claro para jugar en equipo sin molestar a nadie.", query: "auriculares gaming microfono" },
+  { name: "Teclado gaming RGB mecánico", img: "https://cdn.shopify.com/s/files/1/1769/5297/products/VTPC320ABUS_A1_V01_20200916_7a109640-69ff-40a3-9650-128499edd476.jpg?v=1695118165", cat: "videojuegos", price: 3, priceLabel: "50-100 €", for: ["nino", "amigo"], tags: ["juegos", "tech"], why: "Teclas mecánicas y luces RGB: el teclado que quieren todos los gamers.", query: "teclado gaming RGB mecanico" },
+  { name: "Libro 'Hábitos atómicos', James Clear", img: "https://cdn.shopify.com/s/files/1/0268/8309/6756/files/Atomic_Habits_An_Easy_Proven_Way_to_Build_Good_Habits_Break_Bad_Ones_1.jpg?v=1664631763", badge: "★ Más vendido", cat: "libros", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "padre", "pareja", "amigo"], tags: ["lectura"], why: "El libro de hábitos más vendido del mundo: pequeños cambios, grandes resultados.", query: "Habitos atomicos James Clear libro" },
+  { name: "Libro 'El principito', edición ilustrada", img: "https://editoresmexicanosunidos.mx/wp-content/uploads/2025/04/9786071411778_El_Principito_cuber_GL_RD-1-640x1024.jpg", cat: "libros", price: 1, priceLabel: "Menos de 25 €", for: ["nino", "madre", "abuelos"], tags: ["lectura"], why: "El clásico de Saint-Exupéry en edición ilustrada: un regalo para todas las edades.", query: "El principito edicion ilustrada libro" },
+  { name: "Libro 'La sombra del viento', Carlos Ruiz Zafón", img: "https://substackcdn.com/image/fetch/$s_!4fKE!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8a2466ac-2681-4c5f-8a39-864232df95f4_1024x1536.png", cat: "libros", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "padre", "pareja"], tags: ["lectura"], why: "La novela que enamoró a millones de lectores: misterio y Barcelona en estado puro.", query: "La sombra del viento Carlos Ruiz Zafon libro" },
+  { name: "Secador de pelo iónico", img: "https://m.media-amazon.com/images/I/614SP5aNg2L.jpg", cat: "belleza", price: 3, priceLabel: "50-100 €", for: ["madre", "pareja"], tags: ["belleza"], why: "Secado rápido sin encrespar: pelo suave y con brillo en menos tiempo.", query: "secador pelo ionico" },
+  { name: "Pistola de masaje muscular", img: "https://m.media-amazon.com/images/I/61BaMsSj09L._UL1448_.jpg", cat: "belleza", price: 3, priceLabel: "50-100 €", for: ["padre", "madre", "pareja"], tags: ["deporte"], why: "Alivio muscular en casa después del deporte o de un día largo.", query: "pistola masaje muscular" },
+  { name: "Batidora de vaso potente", img: "https://vivax.com/wp-content/uploads/360/360_assets/VIVAX-MKA--BL-800X/images/BL800X25.jpg", cat: "hogar", price: 3, priceLabel: "50-100 €", for: ["madre", "padre", "pareja"], tags: ["cocina"], why: "Batidos, cremas y salsas en segundos con vaso grande y fácil de limpiar.", query: "batidora vaso potente" },
+  { name: "Set de cuchillos de cocina profesionales", img: "https://cdn.shopify.com/s/files/1/0372/6232/7941/files/clc_vo_mood_top-07_lq_4to3.jpg?v=1718306645", cat: "hogar", price: 3, priceLabel: "50-100 €", for: ["madre", "padre", "pareja"], tags: ["cocina"], why: "Acero afilado y mango cómodo: el set que convierte cocinar en un placer.", query: "set cuchillos cocina profesionales" },
   { name: "Cámara instantánea Fujifilm Instax", img: "images/32.jpg", cat: "tech", price: 3, priceLabel: "50-100 €", for: ["pareja","amigo","nino"], tags: ["tech","juegos"], why: "Las búsquedas de cámaras instantáneas subieron un 190%.", query: "Fujifilm Instax camara instantanea" },
 ];
 
-const CAT_LABEL = { tech:"Tecnología", hogar:"Hogar y cocina", juegos:"Juegos", belleza:"Belleza", moda:"Moda", nino:"Niños", gourmet:"Gourmet" };
+const CAT_LABEL = { tech:"Tecnología", hogar:"Hogar y cocina", juegos:"Juegos", belleza:"Belleza", moda:"Moda", nino:"Niños", gourmet:"Gourmet", deporte:"Deporte", mascotas:"Mascotas", bebes:"Bebés", oficina:"Oficina", musica:"Música", fotografia:"Fotografía", jardin:"Jardín", videojuegos:"Videojuegos", libros:"Libros" };
 const PERSON_LABEL = { madre:"Madre", padre:"Padre", pareja:"Pareja", amigo:"Amigo/a", nino:"Niño/a", abuelos:"Abuelos" };
 
 let state = { person:"", budget:"", interest:"", cat:"", search:"", sort:"relevance", favOnly:false };
@@ -70,8 +108,8 @@ function render(list, elId) {
     <article class="card">
       <div class="card-top"><span class="badge">${CAT_LABEL[p.cat] || p.cat}</span><span class="price">${p.priceLabel}</span></div>
       ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
-      <img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
-      <h3>${p.name}</h3>
+      <a class="card-img-link" href="producto/${slugify(p.name)}.html"><img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"></a>
+      <h3><a href="producto/${slugify(p.name)}.html">${p.name}</a></h3>
       <p>${p.why}</p>
       <div class="card-actions">
         <a class="btn primary" href="${amazonLink(p.query)}" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a>
@@ -151,6 +189,38 @@ function showAll() {
   state = { person:"", budget:"", interest:"", cat:"", search:"", sort:"relevance", favOnly:false };
   render(PRODUCTS, "results");
   document.getElementById("resultCount").textContent = PRODUCTS.length + " ideas para Reyes";
+}
+
+function renderCats() {
+  const el = document.getElementById("catCards");
+  if (!el) return;
+  el.innerHTML = Object.keys(CAT_LABEL).map(cat => {
+    const items = PRODUCTS.filter(p => p.cat === cat);
+    if (!items.length) return "";
+    const first = items[0];
+    const n = items.length;
+    return `<button type="button" class="cat-card" onclick="filterByCat('${cat}')">`
+      + `<img src="${first.img}" alt="${CAT_LABEL[cat]}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">`
+      + `<span>${CAT_LABEL[cat]}</span><small>${n} ${n === 1 ? "idea" : "ideas"}</small></button>`;
+  }).join("");
+}
+
+function syncSearchInputs(value) {
+  ["searchInput", "heroSearch", "topSearch"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.value !== value) el.value = value;
+  });
+}
+function onSearchInput(value) {
+  state.search = value.trim();
+  syncSearchInputs(value);
+  applyFilters(false);
+}
+function heroSearchGo() {
+  const hs = document.getElementById("heroSearch");
+  if (hs) onSearchInput(hs.value);
+  const res = document.getElementById("resultsSection");
+  if (res) res.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderTop10() {
@@ -239,8 +309,16 @@ document.addEventListener("DOMContentLoaded", () => {
   render(PRODUCTS, "results");
   document.getElementById("resultCount").textContent = PRODUCTS.length + " ideas para Reyes";
   renderTop10();
+  renderCats();
   const si = document.getElementById("searchInput");
-  if (si) si.addEventListener("input", () => { state.search = si.value.trim(); applyFilters(false); });
+  if (si) si.addEventListener("input", () => onSearchInput(si.value));
+  const ts = document.getElementById("topSearch");
+  if (ts) ts.addEventListener("input", () => onSearchInput(ts.value));
+  const hs = document.getElementById("heroSearch");
+  if (hs) {
+    hs.addEventListener("input", () => onSearchInput(hs.value));
+    hs.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); heroSearchGo(); } });
+  }
   const ss = document.getElementById("sortSelect");
   if (ss) ss.addEventListener("change", () => { state.sort = ss.value; applyFilters(false); });
   const cf = document.getElementById("clearFilters");

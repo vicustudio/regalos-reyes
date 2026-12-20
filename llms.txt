@@ -1,15 +1,17 @@
-# Regalos Reyes 2027
+# El Regalazo — Regalos de Reyes 2027
 
-> Recomendador de regalos de Reyes en español. Elige para quién es el regalo, el presupuesto y qué le gusta, y devuelve ideas concretas con enlace para comprar en Amazon.es.
+> Tienda de ideas de regalo para Reyes en español, en https://elregalazo.com/. 64 productos con foto, rango de precio y enlace para comprar en Amazon.es. Cada producto tiene su propia página con detalles, productos relacionados y datos estructurados.
 
 ## Páginas
 
-- [Inicio: recomendador de regalos de Reyes](https://elregalazo.com/): quiz en 3 preguntas, filtros por categoría y presupuesto, cuenta atrás para el 6 de enero de 2027.
+- [Inicio: buscador y recomendador de regalos de Reyes](https://elregalazo.com/): cabecera con buscador, Top 10 de los más vendidos, categorías con foto, quiz en 3 preguntas (para quién, presupuesto, gustos), buscador, orden por precio, favoritos, cuenta atrás para el 6 de enero de 2027, generador secreto de Amigo Invisible, guías por persona y preguntas frecuentes.
+- [Páginas de producto](https://elregalazo.com/producto/echo-dot-con-alexa.html): una por producto en /producto/<slug>.html, con foto, descripción, rango de precio, botón de compra en Amazon y 4 productos relacionados de la misma categoría.
 
 ## Contenido
 
 - Regalos por persona: madre, padre, pareja, amigo/a, niño/a y abuelos.
 - Regalos por presupuesto: menos de 25 €, 25-50 €, 50-100 € y más de 100 €.
-- Categorías: tecnología, hogar y cocina, juegos, belleza, moda, niños y gourmet.
-- Productos destacados: Echo Dot, Nintendo Switch 2, Kindle Paperwhite, Catan, LEGO Botanicals, freidora de aire Cosori y vaso Stanley Quencher.
+- Categorías (16): tecnología, hogar y cocina, juegos, belleza, moda, niños, gourmet, deporte, mascotas, bebés, oficina, música, fotografía, jardín, videojuegos y libros.
+- Productos destacados: Echo Dot, Nintendo Switch 2, Kindle Paperwhite, Catan, LEGO Botanicals, freidora de aire Cosori, mando PS5, libro 'Hábitos atómicos' y vaso Stanley Quencher.
+- Generador de Amigo Invisible: el sorteo es secreto; cada participante ve solo a quién le toca regalar.
 - Aviso: los enlaces a Amazon.es son enlaces de afiliado. Los precios cambian a diario; el precio final es el de Amazon.
