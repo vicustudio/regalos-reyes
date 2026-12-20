@@ -101,10 +101,20 @@ function toggleFav(name, btn) {
   if (state.favOnly) applyFilters(false);
 }
 
+let lastRendered = [];
+let showAllResults = false;
+function showMoreResults() {
+  showAllResults = true;
+  render(lastRendered, "results");
+  const b = document.getElementById("showMoreBtn");
+  if (b) b.scrollIntoView({ behavior: "smooth", block: "center" });
+}
 function render(list, elId) {
   const el = document.getElementById(elId);
   if (!list.length) { el.innerHTML = "<p class='empty'>No hay coincidencias exactas. Prueba con otro presupuesto o interés.</p>"; return; }
-  el.innerHTML = list.map(p => `
+  if (elId === "results") lastRendered = list;
+  const shown = (elId === "results" && !showAllResults && list.length > 12) ? list.slice(0, 12) : list;
+  el.innerHTML = shown.map(p => `
     <article class="card">
       <div class="card-top"><span class="badge">${CAT_LABEL[p.cat] || p.cat}</span><span class="price">${p.priceLabel}</span></div>
       ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
@@ -117,6 +127,9 @@ function render(list, elId) {
         <button class="btn fav-btn${isFav(p.name) ? " active" : ""}" aria-label="Guardar en favoritos" aria-pressed="${isFav(p.name)}" onclick="toggleFav('${p.name.replace(/'/g,"")}', this)">♥</button>
       </div>
     </article>`).join("");
+  if (elId === "results" && !showAllResults && list.length > 12) {
+    el.innerHTML += `<div class="show-more"><button class="btn ghost big" id="showMoreBtn" type="button" onclick="showMoreResults()">Ver las ${list.length - 12} ideas restantes ↓</button></div>`;
+  }
 }
 
 function shareProduct(name) {
@@ -126,6 +139,7 @@ function shareProduct(name) {
 }
 
 function applyFilters(scroll) {
+  showAllResults = false;
   let list = PRODUCTS.slice();
   if (state.person) list = list.filter(p => p.for.includes(state.person));
   if (state.budget) list = list.filter(p => String(p.price) === state.budget);

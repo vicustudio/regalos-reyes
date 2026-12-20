@@ -23,3 +23,10 @@
 - Política de privacidad: https://elregalazo.com/politica-privacidad.html
 - Política de cookies: https://elregalazo.com/politica-cookies.html
 - Cada producto tiene su propia página en https://elregalazo.com/producto/<slug>.html
+
+## Guías para acertar
+- Regalos para madre: https://elregalazo.com/guias/madre.html
+- Regalos para padre: https://elregalazo.com/guias/padre.html
+- Regalos para pareja: https://elregalazo.com/guias/pareja.html
+- Regalos para niños: https://elregalazo.com/guias/ninos.html
+- Regalos por menos de 25 €: https://elregalazo.com/guias/menos-de-25-euros.html

@@ -150,3 +150,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .topnav a{padding:8px 2px}
 .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+
+.show-more{grid-column:1/-1;text-align:center;padding:8px 0 4px}
+.guide-steps{font-size:17px;color:#374151;line-height:1.7}
+.guide-steps li{margin:10px 0}
