@@ -154,6 +154,7 @@
     <input type="search" id="heroSearch" placeholder="¿Qué estás buscando? Prueba: kindle, lego, perfume…" aria-label="Buscar un regalo">
     <button class="btn primary big" type="button" onclick="heroSearchGo()">Buscar</button>
   </div>
+  <button id="heroSearchCount" class="hero-search-count" hidden onclick="heroSearchCountGo()"></button>
   <div class="hero-chips">
     <a href="#resultsSection" onclick="guideFilter('madre')">Para madre</a>
     <a href="#resultsSection" onclick="guideBudget(1)">Menos de 25 €</a>
@@ -382,6 +383,7 @@
   </div>
 </footer>
 
+<div id="toast" class="toast" hidden></div>
 <script src="app.js?v=2"></script>
 </body>
 </html>

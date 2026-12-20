@@ -124,6 +124,16 @@ function toggleFav(name, btn) {
   try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {}
   if (btn) { btn.classList.toggle("active", i === -1); btn.setAttribute("aria-pressed", i === -1); }
   if (state.favOnly) applyFilters(false);
+  showToast(i === -1 ? "Guardado en favoritos ♥" : "Quitado de favoritos");
+}
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
 }
 
 let lastRendered = [];
@@ -131,8 +141,8 @@ let showAllResults = false;
 function showMoreResults() {
   showAllResults = true;
   render(lastRendered, "results");
-  const b = document.getElementById("showMoreBtn");
-  if (b) b.scrollIntoView({ behavior: "smooth", block: "center" });
+  // Sin salto: el usuario ya está al final de la lista y las nuevas
+  // ideas aparecen justo encima de donde estaba mirando.
 }
 function render(list, elId) {
   const el = document.getElementById(elId);
@@ -163,19 +173,45 @@ function shareProduct(name) {
   window.open(url, "_blank");
 }
 
+function filterList(person, budget, interest) {
+  let l = PRODUCTS.slice();
+  if (person) l = l.filter(p => p.for.includes(person));
+  if (budget) l = l.filter(p => String(p.price) === budget);
+  if (interest) l = l.filter(p => p.tags.includes(interest));
+  if (state.cat) l = l.filter(p => p.cat === state.cat);
+  if (state.favOnly) { const favs = getFavs(); l = l.filter(p => favs.indexOf(p.name) !== -1); }
+  if (state.search) { const q = state.search.toLowerCase(); l = l.filter(p => p.name.toLowerCase().indexOf(q) !== -1); }
+  return l;
+}
 function applyFilters(scroll) {
   showAllResults = false;
-  let list = PRODUCTS.slice();
-  if (state.person) list = list.filter(p => p.for.includes(state.person));
-  if (state.budget) list = list.filter(p => String(p.price) === state.budget);
-  if (state.interest) list = list.filter(p => p.tags.includes(state.interest));
-  if (state.cat) list = list.filter(p => p.cat === state.cat);
-  if (state.favOnly) { const favs = getFavs(); list = list.filter(p => favs.indexOf(p.name) !== -1); }
-  if (state.search) { const q = state.search.toLowerCase(); list = list.filter(p => p.name.toLowerCase().indexOf(q) !== -1); }
+  let list = filterList(state.person, state.budget, state.interest);
+  // Si la combinación del quiz no tiene productos, aflojar filtros
+  // (primero el interés, luego el presupuesto) antes que enseñar 0 ideas.
+  let relaxed = false;
+  if (!list.length && !state.search && !state.cat && !state.favOnly && (state.person || state.budget || state.interest)) {
+    list = filterList(state.person, state.budget, "");
+    if (!list.length) list = filterList(state.person, "", "");
+    if (!list.length) list = filterList("", "", "");
+    relaxed = true;
+  }
   if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
   if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
   render(list, "results");
-  document.getElementById("resultCount").textContent = list.length + " ideas para ti";
+  document.getElementById("resultCount").textContent = relaxed
+    ? "Sin coincidencias exactas · te enseñamos lo más cercano (" + list.length + " ideas)"
+    : list.length + " ideas para ti";
+  // Contador en vivo bajo el buscador del hero (feedback al escribir).
+  const hsc = document.getElementById("heroSearchCount");
+  if (hsc) {
+    window._heroCount = list.length;
+    if (state.search) {
+      hsc.hidden = false;
+      hsc.textContent = list.length
+        ? list.length + (list.length === 1 ? " idea encontrada ↓" : " ideas encontradas ↓")
+        : "Sin coincidencias · ver todas las ideas";
+    } else hsc.hidden = true;
+  }
   // Al buscar, el Top 10 se esconde para no confundir: solo se ven los resultados.
   const t10 = document.getElementById("top10Section");
   if (t10) t10.style.display = state.search ? "none" : "";
@@ -201,14 +237,18 @@ function updateQuizButton() {
   btn.textContent = n > 0 ? "Ver mis regalos 🎁 (" + n + " de 3)" : "Ver mis regalos 🎁";
 }
 
+function clearQuizUI() {
+  document.querySelectorAll("#quiz .chips button").forEach(b => b.classList.remove("active"));
+  updateQuizButton();
+}
 function guideFilter(person) {
   state.person = person; state.budget = ""; state.interest = ""; state.cat = ""; state.favOnly = false;
-  document.querySelectorAll("#quiz .chips button").forEach(b => b.classList.remove("active"));
+  clearQuizUI();
   applyFilters();
 }
 function guideBudget(price) {
   state.budget = String(price); state.person = ""; state.interest = ""; state.cat = ""; state.favOnly = false;
-  document.querySelectorAll("#quiz .chips button").forEach(b => b.classList.remove("active"));
+  clearQuizUI();
   applyFilters();
 }
 function clearFilters() {
@@ -216,7 +256,6 @@ function clearFilters() {
   const si = document.getElementById("searchInput"); if (si) si.value = "";
   const ss = document.getElementById("sortSelect"); if (ss) ss.value = "relevance";
   const fc = document.getElementById("favChip"); if (fc) fc.classList.remove("active");
-  document.querySelectorAll("#quiz .chips button").forEach(b => b.classList.remove("active"));
   showAll();
 }
 function toggleFavFilter(btn) {
@@ -227,16 +266,19 @@ function toggleFavFilter(btn) {
 
 function filterByCat(cat) {
   state.cat = cat; state.person = ""; state.budget = ""; state.interest = ""; state.favOnly = false;
+  clearQuizUI();
   applyFilters();
   document.getElementById("resultCount").textContent = "Categoría: " + (CAT_LABEL[cat] || cat) + " · " + document.querySelectorAll("#results .card").length + " ideas";
 }
 function filterByBudget(price) {
   state.budget = String(price); state.cat = ""; state.person = ""; state.interest = ""; state.favOnly = false;
+  clearQuizUI();
   applyFilters();
   document.getElementById("resultCount").textContent = "Presupuesto seleccionado · " + document.querySelectorAll("#results .card").length + " ideas";
 }
 function showAll() {
   state = { person:"", budget:"", interest:"", cat:"", search:"", sort:"relevance", favOnly:false };
+  clearQuizUI();
   render(PRODUCTS, "results");
   document.getElementById("resultCount").textContent = PRODUCTS.length + " ideas para Reyes";
 }
@@ -285,6 +327,12 @@ function onSearchInput(value) {
   state.search = value.trim();
   syncSearchInputs(value);
   applyFilters(false);
+}
+function heroSearchCountGo() {
+  if (!state.search) return;
+  if (!window._heroCount) { clearFilters(); }
+  const res = document.getElementById("resultsSection");
+  if (res) res.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function heroSearchGo() {
   const hs = document.getElementById("heroSearch");
@@ -386,6 +434,7 @@ function drawAmigo() {
     + "<div class='amigo-share-list'>" + unique.map(n => "<div class='amigo-share-row'><span>" + n + "</span><a class='btn ghost' target='_blank' rel='noopener' href='" + amigoWaLink(n) + "'>Enviar por WhatsApp</a></div>").join("") + "</div>"
     + "<div class='chips'>" + unique.map(n => "<button type='button' onclick=\"revealAmigo('" + n.replace(/'/g, "") + "', this)\">Soy " + n + "</button>").join("") + "</div>"
     + "<div id='amigoReveal' class='amigo-reveal' hidden></div>";
+  out.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function revealAmigo(giver, btn) {
   const receiver = window._amigoPairs && window._amigoPairs[giver];
