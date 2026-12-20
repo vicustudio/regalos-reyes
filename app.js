@@ -191,13 +191,33 @@ function showAll() {
   document.getElementById("resultCount").textContent = PRODUCTS.length + " ideas para Reyes";
 }
 
+const CAT_COVER = {
+  tech: "Echo Dot con Alexa",
+  juegos: "Nintendo Switch 2",
+  hogar: "Freidora de aire Cosori 5,7 L",
+  nino: "Peluche interactivo Grogu (Star Wars)",
+  belleza: "Lancôme La Vie Est Belle, eau de parfum",
+  moda: "Reloj Casio Collection clásico",
+  gourmet: "Turrones El Almendro + bombones Lindor",
+  deporte: "Mancuernas ajustables 2 en 1",
+  mascotas: "Cama ortopédica para perro",
+  bebes: "Manta de actividades para bebés",
+  oficina: "Teclado mecánico inalámbrico",
+  musica: "Ukulele soprano para principiantes",
+  fotografia: "Trípode flexible para móvil con mando",
+  jardin: "Kit de cultivo de hierbas aromáticas",
+  videojuegos: "Mando inalámbrico para PS5",
+  libros: "Libro 'Hábitos atómicos', James Clear",
+};
+
 function renderCats() {
   const el = document.getElementById("catCards");
   if (!el) return;
   el.innerHTML = Object.keys(CAT_LABEL).map(cat => {
     const items = PRODUCTS.filter(p => p.cat === cat);
     if (!items.length) return "";
-    const first = items[0];
+    const coverName = CAT_COVER[cat];
+    const first = items.find(p => p.name === coverName) || items[0];
     const n = items.length;
     return `<button type="button" class="cat-card" onclick="filterByCat('${cat}')">`
       + `<img src="${first.img}" alt="${CAT_LABEL[cat]}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">`

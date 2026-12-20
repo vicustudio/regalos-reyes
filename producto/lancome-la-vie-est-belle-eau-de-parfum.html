@@ -37,12 +37,26 @@
 <body>
 <header class="topbar">
   <a class="logo" href="../"><img src="../logo.svg" alt="El Regalazo" class="logo-img"></a>
+  <a class="icon-btn" href="../#topSearch" aria-label="Buscar">🔍</a>
+  <button class="icon-btn burger" aria-label="Abrir menú" onclick="document.querySelector('header.topbar').classList.toggle('menu-open')">☰</button>
   <nav class="topnav">
     <a href="../#top10Section">Top 10</a>
     <a href="../#categorias">Categorías</a>
     <a href="../#guias">Guías</a>
     <a href="../#amigo">Amigo Invisible</a>
     <a href="../#faq">FAQ</a>
+  </nav>
+  <nav class="mobile-menu" aria-label="Menú principal" onclick="document.querySelector('header.topbar').classList.remove('menu-open')">
+    <a href="../#top10Section">★ Los más vendidos</a>
+    <a href="../#categorias">Categorías</a>
+    <a href="../#guias">Guías para acertar</a>
+    <a href="../#amigo">Amigo Invisible</a>
+    <a href="../#faq">Preguntas frecuentes</a>
+    <a href="../quienes-somos.html">Quiénes somos</a>
+    <a href="../contacto.html">Contacto</a>
+    <a href="../aviso-legal.html">Aviso legal</a>
+    <a href="../politica-privacidad.html">Privacidad</a>
+    <a href="../politica-cookies.html">Cookies</a>
   </nav>
 </header>
 <main class="product-page">
@@ -66,7 +80,7 @@
   <section>
     <h2>También te puede gustar</h2>
     <div class="grid">
-<article class="card"><a href="set-de-perfume-discovery-set.html"><img src="https://elregalazo.com/images/19.jpg" alt="Set de perfume / discovery set" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'"></a><div class="card-top"><span class="badge">Belleza</span><span class="price">25-50 €</span></div><h3><a href="set-de-perfume-discovery-set.html">Set de perfume / discovery set</a></h3><p>Los sets de perfume fueron el tipo de estuche más buscado en 2026.</p><div class="card-actions"><a class="btn primary" href="https://www.amazon.es/s?k=set%20perfume%20regalo%20mujer&amp;tag=atpgym-21" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a></div></article><article class="card"><a href="calendario-de-adviento-de-maquillaje.html"><img src="https://elregalazo.com/images/20.jpg" alt="Calendario de adviento de maquillaje" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'"></a><div class="card-top"><span class="badge">Belleza</span><span class="price">25-50 €</span></div><h3><a href="calendario-de-adviento-de-maquillaje.html">Calendario de adviento de maquillaje</a></h3><p>24 sorpresas de belleza en un solo regalo.</p><div class="card-actions"><a class="btn primary" href="https://www.amazon.es/s?k=calendario%20adviento%20maquillaje&amp;tag=atpgym-21" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a></div></article><article class="card"><a href="secador-de-pelo-ionico.html"><img src="https://m.media-amazon.com/images/I/614SP5aNg2L.jpg" alt="Secador de pelo iónico" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'"></a><div class="card-top"><span class="badge">Belleza</span><span class="price">50-100 €</span></div><h3><a href="secador-de-pelo-ionico.html">Secador de pelo iónico</a></h3><p>Secado rápido sin encrespar: pelo suave y con brillo en menos tiempo.</p><div class="card-actions"><a class="btn primary" href="https://www.amazon.es/s?k=secador%20pelo%20ionico&amp;tag=atpgym-21" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a></div></article><article class="card"><a href="pistola-de-masaje-muscular.html"><img src="https://m.media-amazon.com/images/I/61BaMsSj09L._UL1448_.jpg" alt="Pistola de masaje muscular" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'"></a><div class="card-top"><span class="badge">Belleza</span><span class="price">50-100 €</span></div><h3><a href="pistola-de-masaje-muscular.html">Pistola de masaje muscular</a></h3><p>Alivio muscular en casa después del deporte o de un día largo.</p><div class="card-actions"><a class="btn primary" href="https://www.amazon.es/s?k=pistola%20masaje%20muscular&amp;tag=atpgym-21" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a></div></article>
+<article class="card"><a href="set-de-perfume-discovery-set.html"><img src="https://elregalazo.com/images/19.jpg" alt="Set de perfume / discovery set" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'"></a><div class="card-top"><span class="badge">Belleza</span><span class="price">25-50 €</span></div><h3><a href="set-de-perfume-discovery-set.html">Set de perfume / discovery set</a></h3><p>Los sets de perfume fueron el tipo de estuche más buscado en 2026.</p><div class="card-actions"><a class="btn primary" href="https://www.amazon.es/s?k=set%20perfume%20regalo%20mujer&amp;tag=atpgym-21" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a></div></article><article class="card"><a href="calendario-de-adviento-de-maquillaje.html"><img src="https://elregalazo.com/images/20.jpg" alt="Calendario de adviento de maquillaje" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'"></a><div class="card-top"><span class="badge">Belleza</span><span class="price">25-50 €</span></div><h3><a href="calendario-de-adviento-de-maquillaje.html">Calendario de adviento de maquillaje</a></h3><p>24 sorpresas de belleza en un solo regalo.</p><div class="card-actions"><a class="btn primary" href="https://www.amazon.es/s?k=calendario%20adviento%20maquillaje&amp;tag=atpgym-21" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a></div></article><article class="card"><a href="secador-de-pelo-ionico.html"><img src="https://elregalazo.com/images/60.jpg" alt="Secador de pelo iónico" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'"></a><div class="card-top"><span class="badge">Belleza</span><span class="price">50-100 €</span></div><h3><a href="secador-de-pelo-ionico.html">Secador de pelo iónico</a></h3><p>Secado rápido sin encrespar: pelo suave y con brillo en menos tiempo.</p><div class="card-actions"><a class="btn primary" href="https://www.amazon.es/s?k=secador%20pelo%20ionico&amp;tag=atpgym-21" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a></div></article><article class="card"><a href="pistola-de-masaje-muscular.html"><img src="https://elregalazo.com/images/61.jpg" alt="Pistola de masaje muscular" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'"></a><div class="card-top"><span class="badge">Belleza</span><span class="price">50-100 €</span></div><h3><a href="pistola-de-masaje-muscular.html">Pistola de masaje muscular</a></h3><p>Alivio muscular en casa después del deporte o de un día largo.</p><div class="card-actions"><a class="btn primary" href="https://www.amazon.es/s?k=pistola%20masaje%20muscular&amp;tag=atpgym-21" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a></div></article>
     </div>
   </section>
   <p><a href="../#resultsSection">← Volver a todas las ideas</a></p>
@@ -74,7 +88,7 @@
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="../"><img src="../logo.svg" alt="El Regalazo" class="footer-logo"></a>
+      <a href="../"><img src="../logo-footer.svg" alt="El Regalazo" class="footer-logo"></a>
       <p>Ideas de regalo que aciertan: por persona, por presupuesto y por gustos.</p>
     </div>
     <nav class="footer-col" aria-label="Tienda">
