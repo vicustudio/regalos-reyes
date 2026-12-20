@@ -410,7 +410,7 @@ function drawAmigo() {
   const ta = document.getElementById("amigoNames");
   const out = document.getElementById("amigoResult");
   if (!ta || !out) return;
-  const names = ta.value.split("\n").map(n => n.trim()).filter(Boolean);
+  const names = ta.value.split(/[\n,;]+/).map(n => n.trim()).filter(Boolean);
   const unique = [...new Set(names)];
   if (unique.length < 2) { out.innerHTML = "<p class='empty'>Escribe al menos 2 nombres, uno por línea.</p>"; return; }
   let receivers = unique.slice();
