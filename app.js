@@ -70,7 +70,7 @@ function render(list, elId) {
     <article class="card">
       <div class="card-top"><span class="badge">${CAT_LABEL[p.cat] || p.cat}</span><span class="price">${p.priceLabel}</span></div>
       ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
-      <img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='${FALLBACK}'">
+      <img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
       <h3>${p.name}</h3>
       <p>${p.why}</p>
       <div class="card-actions">
