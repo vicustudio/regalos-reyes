@@ -30,4 +30,27 @@ h2{font-size:26px;margin:18px 0 10px}
 .note{color:#6b7280;font-size:14px}
 .empty{color:#6b7280}
 footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-size:13px;text-align:center}
-@media(max-width:560px){.btn.ghost{margin-left:0;margin-top:8px}.quiz{padding:18px}}
+.trust-bar{background:#166534;color:#fff;text-align:center;padding:10px 16px;font-weight:700;font-size:15px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search-input{flex:1;min-width:200px;border:2px solid #e5e7eb;border-radius:999px;padding:11px 16px;font-size:15px;font-family:inherit;background:#fff}
+.search-input:focus{outline:none;border-color:#b91c1c}
+.sort-select{border:2px solid #e5e7eb;border-radius:999px;padding:11px 12px;font-size:15px;font-family:inherit;background:#fff;cursor:pointer}
+.sort-select:focus{outline:none;border-color:#b91c1c}
+.card-badge{display:inline-block;background:#f59e0b;color:#1d1d1f;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.fav-btn{border:2px solid #e5e7eb;background:#fff;border-radius:999px;padding:10px 14px;font-size:15px;cursor:pointer;color:#9ca3af}
+.fav-btn.active{background:#fef2f2;border-color:#b91c1c;color:#b91c1c}
+#favChip.active{border-color:#b91c1c;background:#fef2f2;color:#b91c1c}
+#top10Section{background:#fff;border:1px solid #f0d9c8;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.amigo{background:#fff;border:1px solid #f0d9c8;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.amigo textarea{width:100%;border:2px solid #e5e7eb;border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit;resize:vertical;margin-bottom:12px}
+.amigo textarea:focus{outline:none;border-color:#b91c1c}
+.amigo-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.amigo-list{list-style:none;padding:0;margin:0 0 10px}
+.amigo-list li{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 14px;margin-bottom:8px;font-weight:600}
+.guides{background:#fff;border:1px solid #f0d9c8;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.guide{background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.guide h3{margin:0 0 8px;font-size:18px}
+.guide p{flex:1;margin:0 0 12px;color:#4b5563;font-size:15px}
+.guide .btn{margin-left:0;align-self:flex-start}
+@media(max-width:560px){.btn.ghost{margin-left:0;margin-top:8px}.quiz{padding:18px}.toolbar{flex-direction:column;align-items:stretch}.search-input,.sort-select{width:100%}#top10Section,.amigo,.guides{padding:18px}.card-img{height:180px}.amigo-buttons .btn{width:100%;margin-left:0}}
