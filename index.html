@@ -120,7 +120,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="logo" href="/">🎁 El Regalazo</a>
+  <a class="logo" href="/"><img src="/logo.svg" alt="El Regalazo" class="logo-img"></a>
   <input type="search" id="topSearch" placeholder="Buscar un regalo…" aria-label="Buscar un regalo">
   <nav class="topnav">
     <a href="#top10Section">Top 10</a>
@@ -333,10 +333,37 @@
 </section>
 </main>
 
-<footer>
-  <p>Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplan los requisitos aplicables.</p>
-  <p>Esta web participa en el Programa de Afiliados de Amazon EU. Los enlaces a Amazon son enlaces de afiliado.</p>
-  <p>© <span id="year"></span> Regalos Reyes · Hecho con ❤️ para no regalar mal</p>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/"><img src="/logo.svg" alt="El Regalazo" class="footer-logo"></a>
+      <p>Ideas de regalo que aciertan: por persona, por presupuesto y por gustos. Sin listas infinitas.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tienda">
+      <h3>Tienda</h3>
+      <a href="/#top10Section">Los más vendidos</a>
+      <a href="/#categorias">Categorías</a>
+      <a href="/#guias">Guías para acertar</a>
+      <a href="/#amigo">Amigo Invisible</a>
+      <a href="/#faq">Preguntas frecuentes</a>
+    </nav>
+    <nav class="footer-col" aria-label="Ayuda">
+      <h3>Ayuda</h3>
+      <a href="/quienes-somos.html">Quiénes somos</a>
+      <a href="/contacto.html">Contacto</a>
+      <a href="/#faq">Preguntas frecuentes</a>
+    </nav>
+    <nav class="footer-col" aria-label="Legal">
+      <h3>Legal</h3>
+      <a href="/aviso-legal.html">Aviso legal</a>
+      <a href="/politica-privacidad.html">Política de privacidad</a>
+      <a href="/politica-cookies.html">Política de cookies</a>
+    </nav>
+  </div>
+  <div class="footer-legal">
+    <p>Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplan los requisitos aplicables. Esta web participa en el Programa de Afiliados de Amazon EU. Los enlaces a Amazon son enlaces de afiliado.</p>
+    <p>© <span class="year"></span> El Regalazo · Hecho con ❤️ para no regalar mal</p>
+  </div>
 </footer>
 
 <script src="app.js"></script>

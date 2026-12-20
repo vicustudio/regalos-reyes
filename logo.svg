@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="El Regalazo">
+  <rect x="2" y="10" width="52" height="52" rx="14" fill="#7f1d1d"/>
+  <rect x="12" y="24" width="32" height="26" rx="3" fill="#f59e0b"/>
+  <rect x="25" y="24" width="6" height="26" fill="#7f1d1d"/>
+  <rect x="12" y="20" width="32" height="8" rx="3" fill="#f59e0b"/>
+  <circle cx="22" cy="17" r="5" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="34" cy="17" r="5" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <text x="64" y="42" font-family="system-ui, Arial, sans-serif" font-size="30" font-weight="800" fill="#7f1d1d">El Regalazo</text>
+</svg>

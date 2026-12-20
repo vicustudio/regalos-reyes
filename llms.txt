@@ -15,3 +15,11 @@
 - Productos destacados: Echo Dot, Nintendo Switch 2, Kindle Paperwhite, Catan, LEGO Botanicals, freidora de aire Cosori, mando PS5, libro 'Hábitos atómicos' y vaso Stanley Quencher.
 - Generador de Amigo Invisible: el sorteo es secreto; cada participante ve solo a quién le toca regalar.
 - Aviso: los enlaces a Amazon.es son enlaces de afiliado. Los precios cambian a diario; el precio final es el de Amazon.
+
+## Páginas de la tienda
+- Quiénes somos: https://elregalazo.com/quienes-somos.html
+- Contacto: https://elregalazo.com/contacto.html
+- Aviso legal: https://elregalazo.com/aviso-legal.html
+- Política de privacidad: https://elregalazo.com/politica-privacidad.html
+- Política de cookies: https://elregalazo.com/politica-cookies.html
+- Cada producto tiene su propia página en https://elregalazo.com/producto/<slug>.html
