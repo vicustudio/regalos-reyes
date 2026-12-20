@@ -20,7 +20,7 @@ h2{font-size:26px;margin:18px 0 10px}
 .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .badge{background:#dcfce7;color:#166534;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
 .price{font-weight:800;color:#b91c1c}
-.card-img{width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#f3f4f6}
+.card-img{width:100%;height:220px;object-fit:contain;background:#fff;border-radius:12px;margin-bottom:10px;padding:6px}
 .card h3{margin:4px 0 6px;font-size:20px}
 .card p{flex:1;margin:0 0 14px;color:#4b5563}
 .card-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -98,7 +98,7 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-
 .breadcrumb{color:#6b7280;font-size:14px;margin-bottom:16px}
 .breadcrumb a{color:#b91c1c;text-decoration:none;font-weight:600}
 .product-hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-bottom:36px}
-.product-img{width:100%;border-radius:16px;background:#f3f4f6}
+.product-img{width:100%;border-radius:16px;background:#fff;object-fit:contain}
 .product-info h1{font-size:34px;line-height:1.1;margin:10px 0}
 .product-price{font-size:18px}
 .product-desc{font-size:17px;color:#374151}
