@@ -4,7 +4,7 @@
 
 ## Páginas
 
-- [Inicio: recomendador de regalos de Reyes](https://regalos-reyes.vercel.app/): quiz en 3 preguntas, filtros por categoría y presupuesto, cuenta atrás para el 6 de enero de 2027.
+- [Inicio: recomendador de regalos de Reyes](https://elregalazo.com/): quiz en 3 preguntas, filtros por categoría y presupuesto, cuenta atrás para el 6 de enero de 2027.
 
 ## Contenido
 
