@@ -181,16 +181,38 @@ function drawAmigo() {
   if (receivers.some((r, i) => r === unique[i])) {
     receivers = unique.slice(1).concat(unique.slice(0, 1));
   }
-  const pairs = unique.map((giver, i) => giver + " → regala a " + receivers[i]);
-  out.innerHTML = "<ul class='amigo-list'>" + pairs.map(p => "<li>" + p + "</li>").join("") + "</ul><p class='note'>¡Que nadie mire el sorteo de los demás! Copia el resultado y compártelo por WhatsApp.</p>";
-  out.dataset.pairs = pairs.join("\n");
+  // Sorteo secreto: nadie ve los emparejamientos de los demás.
+  // Cada persona pulsa su nombre y ve SOLO a quién regala.
+  window._amigoPairs = {};
+  unique.forEach((giver, i) => { window._amigoPairs[giver] = receivers[i]; });
+  window._amigoSeen = {};
+  out.innerHTML = "<p class='note'>Sorteo hecho. <strong>Pasad el móvil de uno en uno:</strong> cada persona pulsa su nombre y ve solo a quién le toca regalar. ¡Que nadie más mire la pantalla!</p>"
+    + "<div class='chips'>" + unique.map(n => "<button type='button' onclick=\"revealAmigo('" + n.replace(/'/g, "") + "', this)\">Soy " + n + "</button>").join("") + "</div>"
+    + "<div id='amigoReveal' class='amigo-reveal' hidden></div>";
 }
-function copyAmigo() {
-  const out = document.getElementById("amigoResult");
-  const btn = document.getElementById("copyAmigoBtn");
-  const text = (out && out.dataset.pairs) ? "🎁 Sorteo del Amigo Invisible\n" + out.dataset.pairs : "";
-  if (!text) { if (out) out.innerHTML = "<p class='empty'>Primero haz el sorteo.</p>"; return; }
-  const done = () => { if (btn) { btn.textContent = "¡Copiado! ✓"; setTimeout(() => { btn.textContent = "Copiar para WhatsApp"; }, 2500); } };
+function revealAmigo(giver, btn) {
+  const receiver = window._amigoPairs && window._amigoPairs[giver];
+  const box = document.getElementById("amigoReveal");
+  if (!receiver || !box) return;
+  window._amigoSeen[giver] = true;
+  if (btn) btn.textContent = "✓ " + giver + " (ya visto)";
+  box.hidden = false;
+  box.innerHTML = "<p class='amigo-who'>" + giver + ", te toca regalar a…</p>"
+    + "<p class='amigo-gift'>🎁 " + receiver + "</p>"
+    + "<p class='note'>Que nadie más lo vea. Cuando lo tengas, ocúltalo antes de pasar el móvil.</p>"
+    + "<button class='btn primary' type='button' onclick=\"copyMyAmigo('" + giver.replace(/'/g, "") + "', this)\">Copiar solo mi regalo</button> "
+    + "<button class='btn ghost' type='button' onclick=\"hideAmigo()\">Ocultar</button>";
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function hideAmigo() {
+  const box = document.getElementById("amigoReveal");
+  if (box) { box.hidden = true; box.innerHTML = ""; }
+}
+function copyMyAmigo(giver, btn) {
+  const receiver = window._amigoPairs && window._amigoPairs[giver];
+  if (!receiver) return;
+  const text = "🎁 Amigo Invisible: " + giver + " regala a " + receiver + " 🤫 ¡Secreto!";
+  const done = () => { if (btn) { btn.textContent = "¡Copiado! ✓"; setTimeout(() => { btn.textContent = "Copiar solo mi regalo"; }, 2500); } };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
   } else { fallbackCopy(text, done); }

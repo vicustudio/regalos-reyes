@@ -54,3 +54,6 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-
 .guide p{flex:1;margin:0 0 12px;color:#4b5563;font-size:15px}
 .guide .btn{margin-left:0;align-self:flex-start}
 @media(max-width:560px){.btn.ghost{margin-left:0;margin-top:8px}.quiz{padding:18px}.toolbar{flex-direction:column;align-items:stretch}.search-input,.sort-select{width:100%}#top10Section,.amigo,.guides{padding:18px}.card-img{height:180px}.amigo-buttons .btn{width:100%;margin-left:0}}
+.amigo-reveal{background:#fef2f2;border:2px solid #b91c1c;border-radius:16px;padding:20px;margin-top:14px;text-align:center}
+.amigo-who{font-size:17px;margin:0 0 6px}
+.amigo-gift{font-size:28px;font-weight:800;margin:6px 0 12px;color:#7f1d1d}
