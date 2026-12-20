@@ -14,8 +14,6 @@
 <a class="skip-link" href="#main">Saltar al contenido</a>
 <header class="topbar">
   <a class="logo" href="/"><img src="/logo.svg" alt="El Regalazo" class="logo-img"></a>
-  <a class="icon-btn" href="/#topSearch" aria-label="Buscar">🔍</a>
-  <button class="icon-btn burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="var h=document.querySelector('header.topbar');var open=h.classList.toggle('menu-open');this.setAttribute('aria-expanded',open);this.textContent=open?'✕':'☰'">☰</button>
   <nav class="topnav">
     <a href="/#top10Section">Top 10</a>
     <a href="/#categorias">Categorías</a>
@@ -23,7 +21,10 @@
     <a href="/#amigo">Amigo Invisible</a>
     <a href="/#faq">FAQ</a>
   </nav>
-  <nav class="mobile-menu" aria-label="Menú principal" onclick="var h=document.querySelector('header.topbar');h.classList.remove('menu-open');var b=document.getElementById('menuToggle')||document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰'}">
+  <a class="header-cta" href="/#quiz">Encontrar mi regalo</a>
+  <a class="icon-btn" href="/#heroSearch" aria-label="Buscar">🔍</a>
+  <button class="icon-btn burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="var h=document.querySelector('header.topbar');var open=h.classList.toggle('menu-open');this.setAttribute('aria-expanded',open);this.textContent=open?'✕':'☰'">☰</button>
+  <nav class="mobile-menu" aria-label="Menú principal" onclick="var h=document.querySelector('header.topbar');h.classList.remove('menu-open');var b=document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰'}">
     <a href="/#top10Section">★ Los más vendidos</a>
     <a href="/#categorias">Categorías</a>
     <a href="/#guias">Guías para acertar</a>

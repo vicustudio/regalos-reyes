@@ -92,6 +92,31 @@ const FAV_KEY = "regalos-favoritos";
 
 function getFavs() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { return []; } }
 function isFav(name) { return getFavs().indexOf(name) !== -1; }
+function toggleMenu(btn) {
+  const h = document.querySelector("header.topbar");
+  const open = h.classList.toggle("menu-open");
+  btn.setAttribute("aria-expanded", open);
+  btn.textContent = open ? "✕" : "☰";
+}
+function closeMenu() {
+  const h = document.querySelector("header.topbar");
+  if (!h) return;
+  h.classList.remove("menu-open");
+  const b = document.getElementById("menuToggle") || document.querySelector(".burger");
+  if (b) { b.setAttribute("aria-expanded", "false"); b.textContent = "☰"; }
+}
+function focusHeroSearch() {
+  const hs = document.getElementById("heroSearch");
+  if (hs) { hs.scrollIntoView({ behavior: "smooth", block: "center" }); hs.focus({ preventScroll: true }); }
+}
+function toggleSearch(btn) {
+  const h = document.querySelector("header.topbar");
+  const open = h.classList.toggle("search-open");
+  btn.setAttribute("aria-expanded", open);
+  const ts = document.getElementById("topSearch");
+  if (open && ts) ts.focus();
+}
+
 function toggleFav(name, btn) {
   let favs = getFavs();
   const i = favs.indexOf(name);
