@@ -176,6 +176,9 @@ function applyFilters(scroll) {
   if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
   render(list, "results");
   document.getElementById("resultCount").textContent = list.length + " ideas para ti";
+  // Al buscar, el Top 10 se esconde para no confundir: solo se ven los resultados.
+  const t10 = document.getElementById("top10Section");
+  if (t10) t10.style.display = state.search ? "none" : "";
   if (scroll === false) return;
   const res = document.getElementById("resultsSection");
   if (res) res.scrollIntoView({ behavior: "smooth", block: "start" });
