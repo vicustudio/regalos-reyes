@@ -266,6 +266,62 @@ function renderTop10() {
   render(list, "top10");
 }
 
+// Enlace personal del Amigo Invisible: el sorteo viaja en la propia URL,
+// sin servidor. El contenido va ofuscado (invertido + base64url) para que
+// no se lea a simple vista; no es cifrado: quien tenga el enlace verá el
+// regalo de esa persona, por eso cada enlace es personal y no se reenvía.
+function encodeAmigo(giver, receiver) {
+  const data = JSON.stringify({ g: giver, r: receiver });
+  const b64 = btoa(unescape(encodeURIComponent(data))).split("").reverse().join("");
+  return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+}
+function decodeAmigo(code) {
+  try {
+    let b64 = code.replace(/-/g, "+").replace(/_/g, "/").split("").reverse().join("");
+    while (b64.length % 4) b64 += "=";
+    const d = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if (d && d.g && d.r && d.g !== d.r) return d;
+  } catch (e) {}
+  return null;
+}
+function amigoLink(giver) {
+  const receiver = window._amigoPairs && window._amigoPairs[giver];
+  if (!receiver) return "";
+  return location.origin + "/?para=" + encodeAmigo(giver, receiver) + "#amigo";
+}
+function amigoWaLink(giver) {
+  const receiver = window._amigoPairs && window._amigoPairs[giver];
+  if (!receiver) return "";
+  const text = "🎁 ¡Hola " + giver + "! Tu Amigo Invisible en El Regalazo te espera (solo para ti, no lo reenvíes 🤫): " + amigoLink(giver);
+  return "https://wa.me/?text=" + encodeURIComponent(text);
+}
+function copyAmigoLink(giver, btn) {
+  const link = amigoLink(giver);
+  if (!link) return;
+  const done = () => { if (btn) { btn.textContent = "¡Enlace copiado! ✓"; setTimeout(() => { btn.textContent = "Copiar mi enlace"; }, 2500); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(done).catch(() => fallbackCopy(link, done));
+  } else { fallbackCopy(link, done); }
+}
+// Al abrir un enlace personal (?para=...) mostrar solo el regalo de esa persona.
+function revealAmigoFromLink() {
+  const code = new URLSearchParams(location.search).get("para");
+  if (!code) return;
+  const d = decodeAmigo(code);
+  const out = document.getElementById("amigoResult");
+  if (!out) return;
+  if (!d) {
+    out.innerHTML = "<p class='empty'>Este enlace del Amigo Invisible no es válido. Pide a quien organizó el sorteo que te envíe tu enlace de nuevo.</p>";
+  } else {
+    out.innerHTML = "<p class='amigo-who'>🎁 ¡Hola, " + d.g + "!</p>"
+      + "<p class='amigo-who'>Tu Amigo Invisible es…</p>"
+      + "<p class='amigo-gift'>🎁 " + d.r + "</p>"
+      + "<p class='note'>Este enlace es solo para ti: no lo reenvíes, porque cualquiera que lo abra verá a quién te toca regalar.</p>"
+      + "<a class='btn primary' href='#quiz'>Buscar ideas para regalar a " + d.r + " →</a>";
+  }
+  document.getElementById("amigo").scrollIntoView({ behavior: "smooth" });
+}
+
 function drawAmigo() {
   const ta = document.getElementById("amigoNames");
   const out = document.getElementById("amigoResult");
@@ -290,7 +346,8 @@ function drawAmigo() {
   window._amigoPairs = {};
   unique.forEach((giver, i) => { window._amigoPairs[giver] = receivers[i]; });
   window._amigoSeen = {};
-  out.innerHTML = "<p class='note'>Sorteo hecho. <strong>Pasad el móvil de uno en uno:</strong> cada persona pulsa su nombre y ve solo a quién le toca regalar. ¡Que nadie más mire la pantalla!</p>"
+  out.innerHTML = "<p class='note'>Sorteo hecho. <strong>Envía a cada persona su enlace secreto por WhatsApp</strong> (al abrirlo verá solo a quién le toca), o pasad el móvil de uno en uno y que cada uno pulse su nombre.</p>"
+    + "<div class='amigo-share-list'>" + unique.map(n => "<div class='amigo-share-row'><span>" + n + "</span><a class='btn ghost' target='_blank' rel='noopener' href='" + amigoWaLink(n) + "'>Enviar por WhatsApp</a></div>").join("") + "</div>"
     + "<div class='chips'>" + unique.map(n => "<button type='button' onclick=\"revealAmigo('" + n.replace(/'/g, "") + "', this)\">Soy " + n + "</button>").join("") + "</div>"
     + "<div id='amigoReveal' class='amigo-reveal' hidden></div>";
 }
@@ -305,6 +362,8 @@ function revealAmigo(giver, btn) {
     + "<p class='amigo-gift'>🎁 " + receiver + "</p>"
     + "<p class='note'>Que nadie más lo vea. Cuando lo tengas, ocúltalo antes de pasar el móvil.</p>"
     + "<button class='btn primary' type='button' onclick=\"copyMyAmigo('" + giver.replace(/'/g, "") + "', this)\">Copiar solo mi regalo</button> "
+    + "<a class='btn ghost' target='_blank' rel='noopener' href='" + amigoWaLink(giver) + "'>Enviar mi enlace por WhatsApp</a> "
+    + "<button class='btn ghost' type='button' onclick=\"copyAmigoLink('" + giver.replace(/'/g, "") + "', this)\">Copiar mi enlace</button> "
     + "<button class='btn ghost' type='button' onclick=\"hideAmigo()\">Ocultar</button>";
   box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -351,6 +410,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  revealAmigoFromLink();
   render(PRODUCTS, "results");
   document.getElementById("resultCount").textContent = PRODUCTS.length + " ideas para Reyes";
   renderTop10();

@@ -154,3 +154,8 @@ html{scroll-behavior:smooth}
 .show-more{grid-column:1/-1;text-align:center;padding:8px 0 4px}
 .guide-steps{font-size:17px;color:#374151;line-height:1.7}
 .guide-steps li{margin:10px 0}
+
+.amigo-share-list{margin:14px 0;display:grid;gap:8px}
+.amigo-share-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:10px 14px}
+.amigo-share-row span{font-weight:700;font-size:16px}
+.amigo-reveal .btn{margin:4px 6px 4px 0}
