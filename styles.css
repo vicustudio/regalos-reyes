@@ -65,7 +65,7 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-
 .faq-item p{margin:10px 0 4px;color:#4b5563}
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;background:#fff;border-bottom:1px solid #f0d9c8;padding:10px 18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .logo{font-size:22px;font-weight:800;color:#7f1d1d;text-decoration:none;white-space:nowrap}
-#topSearch{flex:1;max-width:420px;border:2px solid #e5e7eb;border-radius:999px;padding:9px 14px;font-size:15px;font-family:inherit}
+#topSearch{display:none;flex:1;max-width:420px;border:2px solid #e5e7eb;border-radius:999px;padding:9px 14px;font-size:15px;font-family:inherit}
 #topSearch:focus{outline:none;border-color:#b91c1c}
 .topnav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
 .topnav a{color:#1d1d1f;text-decoration:none;font-weight:600;font-size:15px}
@@ -129,7 +129,8 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-
   .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px}
   .topnav{display:none}
   #topSearch{display:none;order:3;flex-basis:100%;max-width:none}
-  header.search-open #topSearch{display:block}
+  header.scrolled #topSearch{display:block}
+  header.scrolled #searchToggle{display:none}
   #searchToggle{margin-left:auto}
   .icon-btn{display:inline-flex}
   .mobile-menu{display:none;flex-basis:100%;flex-direction:column;border-top:1px solid #f0d9c8;padding:4px 0}

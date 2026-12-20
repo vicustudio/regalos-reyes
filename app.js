@@ -435,6 +435,16 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Cabecera inteligente (móvil): el buscador aparece en la cabecera fija
+  // solo cuando el hero ya no se ve al bajar; arriba no duplica nada.
+  const heroEl = document.querySelector(".hero");
+  const topbar = document.querySelector("header.topbar");
+  if (heroEl && topbar && "IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      topbar.classList.toggle("scrolled", !entries[0].isIntersecting);
+    }, { rootMargin: "-56px 0px 0px 0px" }).observe(heroEl);
+  }
+
   revealAmigoFromLink();
   render(PRODUCTS, "results");
   document.getElementById("resultCount").textContent = PRODUCTS.length + " ideas para Reyes";
