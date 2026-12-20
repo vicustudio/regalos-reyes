@@ -105,11 +105,11 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-
 .product-desc{font-size:17px;color:#374151}
 @media(max-width:700px){.topbar{flex-wrap:wrap}.topnav{margin-left:0}.product-hero{grid-template-columns:1fr}.hero-search{flex-direction:column}.hero-search .btn{width:100%}}
 
-.logo-img{height:40px;width:auto;display:block}
+.logo-img{height:54px;width:auto;display:block}
 .site-footer{background:#1d1d1f;color:#e5e7eb;margin-top:48px;padding:36px 20px 24px}
 .footer-grid{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
 .footer-brand p{color:#d1d5db;font-size:15px}
-.footer-logo{height:44px;width:auto}
+.footer-logo{height:58px;width:auto}
 .footer-col h3{color:#fff;font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em}
 .footer-col a{display:block;color:#d1d5db;text-decoration:none;margin:7px 0;font-size:15px}
 .footer-col a:hover{color:#f59e0b}
@@ -121,7 +121,7 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-
 .legal p,.legal li{color:#374151}
 .contact-form label{display:block;margin:14px 0;font-weight:600}
 .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:10px 12px;border:2px solid #e5e7eb;border-radius:10px;font-size:16px;font-family:inherit;margin-top:6px}
-@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr}.logo-img{height:32px}}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr}.logo-img{height:42px}}
 
 .icon-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid #e5e7eb;border-radius:50%;background:#fff;font-size:20px;cursor:pointer;flex:none;text-decoration:none;color:#1d1d1f}
 .mobile-menu{display:none}
