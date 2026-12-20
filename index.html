@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regalos de Reyes 2027: qué regalar por persona y presupuesto</title>
+<meta name="description" content="Encuentra el regalo perfecto para Reyes en 30 segundos: elige para quién es, tu presupuesto y qué le gusta. Ideas reales y más buscadas, con enlace para comprar en Amazon.">
+<meta property="og:title" content="Regalos de Reyes 2027: encuentra el regalo perfecto">
+<meta property="og:description" content="Por persona, por presupuesto y por intereses. Sin vueltas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://regalos-reyes.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://regalos-reyes.vercel.app/">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://regalos-reyes.vercel.app/#website",
+      "url": "https://regalos-reyes.vercel.app/",
+      "name": "Regalos Reyes 2027",
+      "description": "Recomendador de regalos de Reyes por persona, presupuesto e intereses, con enlace para comprar en Amazon.es.",
+      "inLanguage": "es-ES"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://regalos-reyes.vercel.app/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿Qué regalar para Reyes con menos de 25 €?", "acceptedAnswer": {"@type": "Answer", "text": "Buenas opciones por menos de 25 € son Exploding Kittens, el juego de cartas Liar's UNO, una vela aromática de invierno, una agenda Moleskine 2027 o un kit de matcha para preparar en casa."}},
+        {"@type": "Question", "name": "¿Cuál es el regalo más vendido para Reyes 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Entre los más vendidos están el Echo Dot con Alexa, la Nintendo Switch 2, el Kindle Paperwhite, el juego de mesa Catan y LEGO Botanicals."}},
+        {"@type": "Question", "name": "¿Cuándo es Reyes 2027?", "acceptedAnswer": {"@type": "Answer", "text": "El Día de Reyes es el 6 de enero de 2027. En España es la segunda gran ronda de regalos después de Navidad."}},
+        {"@type": "Question", "name": "¿Cómo elegir un regalo que acierte?", "acceptedAnswer": {"@type": "Answer", "text": "Elige primero para quién es, luego tu presupuesto y después qué le gusta: tecnología, cocina, juegos, lectura, deporte, belleza, música u hogar. Con esas tres respuestas, el recomendador filtra las ideas que encajan."}}
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Ideas de regalos de Reyes 2027",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Echo Dot con Alexa"},
+        {"@type": "ListItem", "position": 2, "name": "Nintendo Switch 2"},
+        {"@type": "ListItem", "position": 3, "name": "Kindle Paperwhite 16 GB"},
+        {"@type": "ListItem", "position": 4, "name": "Catan, juego de mesa"},
+        {"@type": "ListItem", "position": 5, "name": "LEGO Botanicals, plantas de construcción"},
+        {"@type": "ListItem", "position": 6, "name": "Freidora de aire Cosori 5,7 L"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">🎄 Navidad · Reyes 2027</p>
+  <h1>¿Qué regalo<br>para Reyes?</h1>
+  <p class="subtitle">Responde 3 preguntas y te damos ideas que de verdad aciertan. Sin listas infinitas.</p>
+  <p class="countdown" id="countdown">Cargando cuenta atrás…</p>
+  <a class="btn primary big" href="#quiz">Encontrar mi regalo →</a>
+</header>
+
+<main>
+<section id="quiz" class="quiz">
+  <h2>1 · ¿Para quién es?</h2>
+  <div class="chips" id="personChips">
+    <button onclick="setFilter('person','madre',this)">Madre</button>
+    <button onclick="setFilter('person','padre',this)">Padre</button>
+    <button onclick="setFilter('person','pareja',this)">Pareja</button>
+    <button onclick="setFilter('person','amigo',this)">Amigo/a</button>
+    <button onclick="setFilter('person','nino',this)">Niño/a</button>
+    <button onclick="setFilter('person','abuelos',this)">Abuelos</button>
+  </div>
+
+  <h2>2 · ¿Cuánto quieres gastar?</h2>
+  <div class="chips" id="budgetChips">
+    <button onclick="setFilter('budget','1',this)">Menos de 25 €</button>
+    <button onclick="setFilter('budget','2',this)">25 – 50 €</button>
+    <button onclick="setFilter('budget','3',this)">50 – 100 €</button>
+    <button onclick="setFilter('budget','4',this)">Más de 100 €</button>
+  </div>
+
+  <h2>3 · ¿Qué le gusta?</h2>
+  <div class="chips" id="interestChips">
+    <button onclick="setFilter('interest','tech',this)">Tecnología</button>
+    <button onclick="setFilter('interest','cocina',this)">Cocina</button>
+    <button onclick="setFilter('interest','juegos',this)">Juegos</button>
+    <button onclick="setFilter('interest','lectura',this)">Lectura</button>
+    <button onclick="setFilter('interest','deporte',this)">Deporte</button>
+    <button onclick="setFilter('interest','belleza',this)">Belleza</button>
+    <button onclick="setFilter('interest','musica',this)">Música</button>
+    <button onclick="setFilter('interest','hogar',this)">Hogar</button>
+  </div>
+
+  <button class="btn primary big" onclick="applyFilters()">Ver mis regalos 🎁</button>
+  <button class="btn ghost" onclick="showAll()">Ver todas las ideas</button>
+</section>
+
+<section id="resultsSection" class="results">
+  <h2>Ideas para Reyes</h2>
+  <p id="resultCount"></p>
+  <div class="grid" id="results"></div>
+</section>
+
+<section class="cats">
+  <h2>Por categoría</h2>
+  <div class="chips">
+    <button onclick="filterByCat('tech')">Tecnología</button>
+    <button onclick="filterByCat('hogar')">Hogar y cocina</button>
+    <button onclick="filterByCat('juegos')">Juegos</button>
+    <button onclick="filterByCat('belleza')">Belleza</button>
+    <button onclick="filterByCat('moda')">Moda</button>
+    <button onclick="filterByCat('nino')">Niños</button>
+    <button onclick="filterByCat('gourmet')">Gourmet</button>
+  </div>
+  <h2>Por presupuesto</h2>
+  <div class="chips">
+    <button onclick="filterByBudget(1)">Menos de 25 €</button>
+    <button onclick="filterByBudget(2)">25 – 50 €</button>
+    <button onclick="filterByBudget(3)">50 – 100 €</button>
+    <button onclick="filterByBudget(4)">Más de 100 €</button>
+  </div>
+</section>
+
+<section class="tips" id="faq">
+  <h2>Preguntas frecuentes sobre regalos de Reyes</h2>
+  <h3>¿Qué regalar para Reyes con menos de 25 €?</h3>
+  <p>Exploding Kittens, el juego de cartas Liar's UNO, una vela aromática de invierno, una agenda Moleskine 2027 o un kit de matcha para preparar en casa.</p>
+  <h3>¿Cuál es el regalo más vendido para Reyes 2027?</h3>
+  <p>Entre los más vendidos están el Echo Dot con Alexa, la Nintendo Switch 2, el Kindle Paperwhite, el juego de mesa Catan y LEGO Botanicals.</p>
+  <h3>¿Cuándo es Reyes 2027?</h3>
+  <p>El Día de Reyes es el 6 de enero de 2027. En España es la segunda gran ronda de regalos después de Navidad.</p>
+  <h3>¿Cómo elegir un regalo que acierte?</h3>
+  <p>Elige primero para quién es, luego tu presupuesto y después qué le gusta: tecnología, cocina, juegos, lectura, deporte, belleza, música u hogar.</p>
+</section>
+
+<section class="tips">
+  <h2>Lo que más se busca este año</h2>
+  <ul>
+    <li><strong>Tech que no falla:</strong> Echo Dot, Kindle Paperwhite y Fire TV Stick.</li>
+    <li><strong>Juegos en familia:</strong> Catan, Exploding Kittens y LEGO Botanicals.</li>
+    <li><strong>Niños:</strong> LEGO, Grogu y kits de robótica educativa.</li>
+    <li><strong>Tendencia 2026:</strong> sets de perfume, velas festivas y cámaras instantáneas.</li>
+  </ul>
+  <p class="note">Los precios en Amazon cambian a diario. Comprueba el precio final en Amazon antes de comprar y ten en cuenta los plazos de entrega para Reyes.</p>
+</section>
+</main>
+
+<footer>
+  <p>Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplan los requisitos aplicables.</p>
+  <p>Esta web participa en el Programa de Afiliados de Amazon EU. Los enlaces a Amazon son enlaces de afiliado.</p>
+  <p>© <span id="year"></span> Regalos Reyes · Hecho con ❤️ para no regalar mal</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

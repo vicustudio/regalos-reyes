@@ -1,0 +1,15 @@
+# Regalos Reyes 2027
+
+> Recomendador de regalos de Reyes en español. Elige para quién es el regalo, el presupuesto y qué le gusta, y devuelve ideas concretas con enlace para comprar en Amazon.es.
+
+## Páginas
+
+- [Inicio: recomendador de regalos de Reyes](https://regalos-reyes.vercel.app/): quiz en 3 preguntas, filtros por categoría y presupuesto, cuenta atrás para el 6 de enero de 2027.
+
+## Contenido
+
+- Regalos por persona: madre, padre, pareja, amigo/a, niño/a y abuelos.
+- Regalos por presupuesto: menos de 25 €, 25-50 €, 50-100 € y más de 100 €.
+- Categorías: tecnología, hogar y cocina, juegos, belleza, moda, niños y gourmet.
+- Productos destacados: Echo Dot, Nintendo Switch 2, Kindle Paperwhite, Catan, LEGO Botanicals, freidora de aire Cosori y vaso Stanley Quencher.
+- Aviso: los enlaces a Amazon.es son enlaces de afiliado. Los precios cambian a diario; el precio final es el de Amazon.

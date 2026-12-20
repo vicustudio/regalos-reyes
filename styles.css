@@ -1,0 +1,32 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff8f0;color:#1d1d1f;line-height:1.5}
+.hero{background:linear-gradient(160deg,#7f1d1d,#b91c1c 55%,#166534);color:#fff;padding:56px 20px 48px;text-align:center}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;opacity:.9}
+h1{font-size:clamp(42px,8vw,72px);line-height:.95;margin:12px 0}
+.subtitle{font-size:19px;max-width:620px;margin:0 auto 18px;opacity:.95}
+.countdown{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:700;margin:0 0 20px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;text-decoration:none;font-size:16px}
+.btn.primary{background:#f59e0b;color:#1d1d1f}
+.btn.big{padding:15px 26px;font-size:18px}
+.btn.ghost{background:#fff;border:2px solid #e5e7eb;color:#1d1d1f;margin-left:8px}
+main{max-width:1020px;margin:0 auto;padding:28px 18px 10px}
+section{margin-bottom:36px}
+h2{font-size:26px;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chips button{border:2px solid #e5e7eb;background:#fff;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer;font-weight:600}
+.chips button.active,.chips button:hover{border-color:#b91c1c;background:#fef2f2}
+.quiz{background:#fff;border:1px solid #f0d9c8;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #eee;border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.badge{background:#dcfce7;color:#166534;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.price{font-weight:800;color:#b91c1c}
+.card h3{margin:4px 0 6px;font-size:20px}
+.card p{flex:1;margin:0 0 14px;color:#4b5563}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.card-actions .btn{padding:10px 14px;font-size:14px}
+.tips{background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:20px 24px}
+.tips li{margin:8px 0}
+.note{color:#6b7280;font-size:14px}
+.empty{color:#6b7280}
+footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-size:13px;text-align:center}
+@media(max-width:560px){.btn.ghost{margin-left:0;margin-top:8px}.quiz{padding:18px}}
