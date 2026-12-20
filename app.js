@@ -97,7 +97,7 @@ function toggleFav(name, btn) {
   const i = favs.indexOf(name);
   if (i === -1) { favs.push(name); } else { favs.splice(i, 1); }
   try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {}
-  if (btn) btn.classList.toggle("active", i === -1);
+  if (btn) { btn.classList.toggle("active", i === -1); btn.setAttribute("aria-pressed", i === -1); }
   if (state.favOnly) applyFilters(false);
 }
 
@@ -114,7 +114,7 @@ function render(list, elId) {
       <div class="card-actions">
         <a class="btn primary" href="${amazonLink(p.query)}" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a>
         <button class="btn ghost" onclick="shareProduct('${p.name.replace(/'/g,"")}')">Compartir</button>
-        <button class="btn fav-btn${isFav(p.name) ? " active" : ""}" aria-label="Guardar en favoritos" onclick="toggleFav('${p.name.replace(/'/g,"")}', this)">♥</button>
+        <button class="btn fav-btn${isFav(p.name) ? " active" : ""}" aria-label="Guardar en favoritos" aria-pressed="${isFav(p.name)}" onclick="toggleFav('${p.name.replace(/'/g,"")}', this)">♥</button>
       </div>
     </article>`).join("");
 }
@@ -171,7 +171,7 @@ function clearFilters() {
 }
 function toggleFavFilter(btn) {
   state.favOnly = !state.favOnly;
-  if (btn) btn.classList.toggle("active", state.favOnly);
+  if (btn) { btn.classList.toggle("active", state.favOnly); btn.setAttribute("aria-pressed", state.favOnly); }
   applyFilters(false);
 }
 
@@ -324,6 +324,17 @@ function countdown() {
   const d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000);
   el.textContent = d + " días, " + h + " h y " + m + " min para Reyes";
 }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const h = document.querySelector("header.topbar");
+  if (!h) return;
+  h.classList.remove("menu-open", "search-open");
+  const b = document.getElementById("menuToggle");
+  if (b) { b.setAttribute("aria-expanded", "false"); b.textContent = "☰"; }
+  const s = document.getElementById("searchToggle");
+  if (s) s.setAttribute("aria-expanded", "false");
+});
 
 document.addEventListener("DOMContentLoaded", () => {
   render(PRODUCTS, "results");

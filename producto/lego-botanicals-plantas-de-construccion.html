@@ -35,10 +35,11 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
 <header class="topbar">
   <a class="logo" href="../"><img src="../logo.svg" alt="El Regalazo" class="logo-img"></a>
   <a class="icon-btn" href="../#topSearch" aria-label="Buscar">🔍</a>
-  <button class="icon-btn burger" aria-label="Abrir menú" onclick="document.querySelector('header.topbar').classList.toggle('menu-open')">☰</button>
+  <button class="icon-btn burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu(this)">☰</button>
   <nav class="topnav">
     <a href="../#top10Section">Top 10</a>
     <a href="../#categorias">Categorías</a>
@@ -46,7 +47,7 @@
     <a href="../#amigo">Amigo Invisible</a>
     <a href="../#faq">FAQ</a>
   </nav>
-  <nav class="mobile-menu" aria-label="Menú principal" onclick="document.querySelector('header.topbar').classList.remove('menu-open')">
+  <nav class="mobile-menu" aria-label="Menú principal" onclick="closeMenu()">
     <a href="../#top10Section">★ Los más vendidos</a>
     <a href="../#categorias">Categorías</a>
     <a href="../#guias">Guías para acertar</a>
@@ -59,7 +60,7 @@
     <a href="../politica-cookies.html">Cookies</a>
   </nav>
 </header>
-<main class="product-page">
+<main class="product-page" id="main">
   <nav class="breadcrumb" aria-label="Migas de pan"><a href="../">Inicio</a> &gt; <a href="../#categorias">Juegos</a> &gt; LEGO Botanicals, plantas de construcción</nav>
   <div class="product-hero">
     <img src="https://elregalazo.com/images/14.jpg" alt="LEGO Botanicals, plantas de construcción" class="product-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80'">
@@ -117,6 +118,9 @@
     <p>© <span class="year"></span> El Regalazo · Hecho con ❤️ para no regalar mal</p>
   </div>
 </footer>
-<script>document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());</script>
+<script>document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());
+function toggleMenu(btn){var h=document.querySelector('header.topbar');var open=h.classList.toggle('menu-open');btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'☰';}
+function closeMenu(){var h=document.querySelector('header.topbar');h.classList.remove('menu-open');var b=document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰';}}</script>
+<script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var h=document.querySelector('header.topbar');h.classList.remove('menu-open','search-open');var b=document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰';}}});</script>
 </body>
 </html>

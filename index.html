@@ -119,11 +119,12 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
 <header class="topbar">
   <a class="logo" href="/"><img src="/logo.svg" alt="El Regalazo" class="logo-img"></a>
   <input type="search" id="topSearch" placeholder="Buscar un regalo…" aria-label="Buscar un regalo">
-  <button class="icon-btn" id="searchToggle" aria-label="Buscar" onclick="document.querySelector('header.topbar').classList.toggle('search-open');document.getElementById('topSearch').focus()">🔍</button>
-  <button class="icon-btn burger" id="menuToggle" aria-label="Abrir menú" onclick="document.querySelector('header.topbar').classList.toggle('menu-open')">☰</button>
+  <button class="icon-btn" id="searchToggle" aria-label="Buscar" aria-expanded="false" aria-controls="topSearch" onclick="var h=document.querySelector('header.topbar');var open=h.classList.toggle('search-open');this.setAttribute('aria-expanded',open);if(open)document.getElementById('topSearch').focus()">🔍</button>
+  <button class="icon-btn burger" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="var h=document.querySelector('header.topbar');var open=h.classList.toggle('menu-open');this.setAttribute('aria-expanded',open);this.textContent=open?'✕':'☰'">☰</button>
   <nav class="topnav">
     <a href="#top10Section">Top 10</a>
     <a href="#categorias">Categorías</a>
@@ -131,7 +132,7 @@
     <a href="#amigo">Amigo Invisible</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú principal" onclick="document.querySelector('header.topbar').classList.remove('menu-open')">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú principal" onclick="var h=document.querySelector('header.topbar');h.classList.remove('menu-open');var b=document.getElementById('menuToggle')||document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰'}">
     <a href="#top10Section">★ Los más vendidos</a>
     <a href="#categorias">Categorías</a>
     <a href="#guias">Guías para acertar</a>
@@ -163,7 +164,7 @@
 
 <div class="trust-bar">🔒 Compra segura en Amazon &nbsp;·&nbsp; 🚚 Envío rápido &nbsp;·&nbsp; ↩️ Devoluciones en Amazon &nbsp;·&nbsp; ⭐ Ideas verificadas</div>
 
-<main>
+<main id="main">
 <section id="top10Section">
   <h2>Los más vendidos 👑</h2>
   <p>Los regalos más vendidos y buscados de este año. Pulsa en cualquiera para verlo en detalle.</p>

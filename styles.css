@@ -122,7 +122,7 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-
 .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:10px 12px;border:2px solid #e5e7eb;border-radius:10px;font-size:16px;font-family:inherit;margin-top:6px}
 @media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr}.logo-img{height:32px}}
 
-.icon-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid #e5e7eb;border-radius:50%;background:#fff;font-size:20px;cursor:pointer;flex:none;text-decoration:none;color:#1d1d1f}
+.icon-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid #e5e7eb;border-radius:50%;background:#fff;font-size:20px;cursor:pointer;flex:none;text-decoration:none;color:#1d1d1f}
 .mobile-menu{display:none}
 @media(max-width:700px){
   .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px}
@@ -142,3 +142,11 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:#6b7280;font-
   .footer-brand p{text-align:left}
   .footer-col a{padding:3px 0}
 }
+
+html{scroll-behavior:smooth}
+.skip-link{position:absolute;left:-9999px;top:0;background:#7f1d1d;color:#fff;padding:12px 18px;font-weight:700;z-index:100;border-radius:0 0 12px 0}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.topnav a{padding:8px 2px}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}

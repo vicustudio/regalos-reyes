@@ -11,10 +11,11 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
 <header class="topbar">
   <a class="logo" href="/"><img src="/logo.svg" alt="El Regalazo" class="logo-img"></a>
   <a class="icon-btn" href="/#topSearch" aria-label="Buscar">🔍</a>
-  <button class="icon-btn burger" aria-label="Abrir menú" onclick="document.querySelector('header.topbar').classList.toggle('menu-open')">☰</button>
+  <button class="icon-btn burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="var h=document.querySelector('header.topbar');var open=h.classList.toggle('menu-open');this.setAttribute('aria-expanded',open);this.textContent=open?'✕':'☰'">☰</button>
   <nav class="topnav">
     <a href="/#top10Section">Top 10</a>
     <a href="/#categorias">Categorías</a>
@@ -22,7 +23,7 @@
     <a href="/#amigo">Amigo Invisible</a>
     <a href="/#faq">FAQ</a>
   </nav>
-  <nav class="mobile-menu" aria-label="Menú principal" onclick="document.querySelector('header.topbar').classList.remove('menu-open')">
+  <nav class="mobile-menu" aria-label="Menú principal" onclick="var h=document.querySelector('header.topbar');h.classList.remove('menu-open');var b=document.getElementById('menuToggle')||document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰'}">
     <a href="/#top10Section">★ Los más vendidos</a>
     <a href="/#categorias">Categorías</a>
     <a href="/#guias">Guías para acertar</a>
@@ -36,7 +37,7 @@
   </nav>
 </header>
 
-<main class="legal">
+<main class="legal" id="main">
   <h1>Aviso legal</h1>
 <p><strong>Titular de la web:</strong> Victor Manuel Martin Peralta, con domicilio en Ávila, España. Correo de contacto: <a href="mailto:vicupublicidad@gmail.com">vicupublicidad@gmail.com</a>.</p>
 <h2>1. Objeto</h2>
@@ -87,5 +88,6 @@
 </footer>
 
 <script>document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());</script>
+<script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var h=document.querySelector('header.topbar');h.classList.remove('menu-open','search-open');var b=document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰';}}});</script>
 </body>
 </html>
