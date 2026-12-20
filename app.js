@@ -185,12 +185,20 @@ function applyFilters(scroll) {
 }
 
 function setFilter(key, value, btn) {
+  // Solo anota la respuesta: no filtra ni baja la página.
+  // Los resultados se aplican al pulsar "Ver mis regalos".
   state[key] = value;
   state.cat = "";
   const group = btn.parentElement;
   group.querySelectorAll("button").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
-  applyFilters();
+  updateQuizButton();
+}
+function updateQuizButton() {
+  const btn = document.getElementById("quizResultsBtn");
+  if (!btn) return;
+  const n = (state.person ? 1 : 0) + (state.budget ? 1 : 0) + (state.interest ? 1 : 0);
+  btn.textContent = n > 0 ? "Ver mis regalos 🎁 (" + n + " de 3)" : "Ver mis regalos 🎁";
 }
 
 function guideFilter(person) {
