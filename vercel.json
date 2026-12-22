@@ -1,1 +1,16 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/producto/fire-tv-stick-4k",
+      "destination": "/producto/fire-tv-stick-4k-plus",
+      "permanent": true
+    },
+    {
+      "source": "/producto/fire-tv-stick-4k.html",
+      "destination": "/producto/fire-tv-stick-4k-plus",
+      "permanent": true
+    }
+  ]
+}
