@@ -105,10 +105,6 @@ function closeMenu() {
   const b = document.getElementById("menuToggle") || document.querySelector(".burger");
   if (b) { b.setAttribute("aria-expanded", "false"); b.textContent = "☰"; }
 }
-function focusHeroSearch() {
-  const hs = document.getElementById("heroSearch");
-  if (hs) { hs.scrollIntoView({ behavior: "smooth", block: "center" }); hs.focus({ preventScroll: true }); }
-}
 function toggleSearch(btn) {
   const h = document.querySelector("header.topbar");
   const open = h.classList.toggle("search-open");
@@ -490,8 +486,6 @@ document.addEventListener("keydown", (e) => {
   h.classList.remove("menu-open", "search-open");
   const b = document.getElementById("menuToggle");
   if (b) { b.setAttribute("aria-expanded", "false"); b.textContent = "☰"; }
-  const s = document.getElementById("searchToggle");
-  if (s) s.setAttribute("aria-expanded", "false");
 });
 
 document.addEventListener("DOMContentLoaded", () => {

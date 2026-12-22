@@ -103,10 +103,11 @@ section[id]{scroll-margin-top:76px}
 .card h3 a,.card-img-link{color:inherit;text-decoration:none}
 .card h3 a:hover{color:var(--gold)}
 .card p{flex:1;margin:0 0 14px;color:var(--muted);font-size:.96rem;padding:0 18px}
-.card-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 18px}
-.card-actions .btn{padding:10px 14px;font-size:14px}
-.card-actions .btn.primary{flex:1}
-.fav-btn{min-width:48px;min-height:48px;font-size:19px;border:2px solid var(--line);background:var(--chip);border-radius:999px;padding:10px 14px;cursor:pointer;color:#9ca3af}
+.card-actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:stretch;padding:0 18px 18px}
+.card-actions .btn{padding:10px 12px;font-size:14px;white-space:nowrap;flex:none}
+.card-actions .btn.primary{flex:1 1 auto;min-width:0}
+.card-actions .fav-btn{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;font-size:19px;border:2px solid var(--line);background:var(--chip);border-radius:12px;padding:0;cursor:pointer;color:#9ca3af;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:400px){.card-actions{padding:0 14px 14px;gap:6px}.card-actions .btn{padding:10px;font-size:13px}}
 .fav-btn.active{background:#f7f3ea;border-color:var(--navy);color:var(--navy)}
 #favChip.active{border-color:var(--navy);background:var(--navy);color:#fff}
 .show-more{grid-column:1/-1;text-align:center;padding:8px 0 4px}
@@ -218,14 +219,14 @@ footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;color:var(--muted);
 
 /* ---------- Menú móvil y buscador inteligente ---------- */
 .icon-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--line);border-radius:50%;background:var(--chip);font-size:20px;cursor:pointer;flex:none;text-decoration:none;color:var(--ink)}
+.icon-btn.burger{background:transparent;border:0;border-radius:0;box-shadow:none}
 .mobile-menu{display:none}
 @media(max-width:700px){
   .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px}
   .topnav{display:none}
   #topSearch{display:none;order:3;flex-basis:100%;max-width:none}
   header.scrolled #topSearch{display:block}
-  header.scrolled #searchToggle{display:none}
-  #searchToggle{margin-left:auto}
+  .icon-btn.burger{margin-left:auto}
   .icon-btn{display:inline-flex}
   .mobile-menu{display:none;flex-basis:100%;flex-direction:column;border-top:1px solid var(--line);padding:4px 0}
   header.menu-open .mobile-menu{display:flex}
