@@ -10,8 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://elregalazo.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7f1d1d">
+<meta name="theme-color" content="#0e1e3d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta property="og:image" content="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200&q=80">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200&q=80">
 <link rel="canonical" href="https://elregalazo.com/">
@@ -148,20 +151,39 @@
 </header>
 
 <header class="hero">
-  <h1>¿Qué le regalo por Reyes?</h1>
-  <p class="subtitle">Ideas de regalo para Reyes 2027 por persona, presupuesto y gustos: 64 ideas reales con foto, precio y enlace directo a Amazon. Encuentra el regalo perfecto en 30 segundos, sin listas infinitas.</p>
-  <div class="hero-search">
-    <input type="search" id="heroSearch" placeholder="¿Qué estás buscando? Prueba: kindle, lego, perfume…" aria-label="Buscar un regalo">
-    <button class="btn primary big" type="button" onclick="heroSearchGo()">Buscar</button>
+  <div class="hero-in">
+    <div>
+      <p class="kicker">Navidad · Reyes · 6 de enero de 2027</p>
+      <h1>¿Qué regalo<br>para <em>Reyes</em>?</h1>
+      <p class="lead">Responde 3 preguntas y te damos ideas que de verdad aciertan: 64 ideas reales, las más vendidas y mejor valoradas en Amazon España, por persona y presupuesto.</p>
+      <p class="countdown" id="countdown">👑 Calculando la cuenta atrás…</p>
+      <div class="hero-ctas">
+        <a class="btn primary big" href="#quiz">Encontrar mi regalo →</a>
+        <a class="btn hero-secondary big" href="#amigo">Amigo invisible</a>
+      </div>
+      <div class="hero-search">
+        <input type="search" id="heroSearch" placeholder="¿Qué estás buscando? Prueba: kindle, lego, perfume…" aria-label="Buscar un regalo">
+        <button class="btn primary big" type="button" onclick="heroSearchGo()">Buscar</button>
+      </div>
+      <button id="heroSearchCount" class="hero-search-count" hidden onclick="heroSearchCountGo()"></button>
+      <div class="hero-chips">
+        <a href="#resultsSection" onclick="guideFilter('madre')">Para madre</a>
+        <a href="#resultsSection" onclick="guideBudget(1)">Menos de 25 €</a>
+        <a href="#top10Section">Top 10 👑</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>64</b><span>ideas seleccionadas</span></div>
+        <div><b>4,5★+</b><span>valoración mínima</span></div>
+        <div><b>30 seg</b><span>y tienes tu regalo</span></div>
+      </div>
+      <p class="hero-quiz-link">¿No sabes por dónde empezar? <a href="#quiz">Haz el quiz de 30 segundos →</a></p>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img src="images/01.jpg" alt="">
+      <img src="images/14.jpg" alt="">
+      <img src="images/64.jpg" alt="">
+    </div>
   </div>
-  <button id="heroSearchCount" class="hero-search-count" hidden onclick="heroSearchCountGo()"></button>
-  <div class="hero-chips">
-    <a href="#resultsSection" onclick="guideFilter('madre')">Para madre</a>
-    <a href="#resultsSection" onclick="guideBudget(1)">Menos de 25 €</a>
-    <a href="#top10Section">Top 10 👑</a>
-  </div>
-  <p class="countdown" id="countdown">Cargando cuenta atrás…</p>
-  <p class="hero-quiz-link">¿No sabes por dónde empezar? <a href="#quiz">Haz el quiz de 30 segundos →</a></p>
 </header>
 
 <div class="trust-bar">🔒 Compra segura en Amazon &nbsp;·&nbsp; 🚚 Envío rápido &nbsp;·&nbsp; ↩️ Devoluciones en Amazon &nbsp;·&nbsp; ⭐ Ideas verificadas</div>
@@ -269,6 +291,23 @@
   <div id="amigoResult"></div>
 </section>
 
+<section class="buyer-tips" id="consejos">
+  <h2>Antes de comprar, evita estos sustos</h2>
+  <p class="sub">Lo que más repiten los compradores de estos productos en Amazon España.</p>
+  <div class="two">
+    <div class="sustos-panel"><ul class="sustos-list">
+      <li><b>Perfumes:</b> compra solo si lo vende y envía Amazon o la tienda oficial, para evitar imitaciones de vendedores externos.</li>
+      <li><b>Instax:</b> regálala con un pack de película; los carretes se gastan rápido.</li>
+      <li><b>LEGO Botanicals:</b> es un set para montar y exponer, no un juguete infantil.</li>
+    </ul></div>
+    <div class="sustos-panel"><ul class="sustos-list">
+      <li><b>Freidora Cosori:</b> es grande; mide el hueco de la encimera antes de pedirla.</li>
+      <li><b>Catan:</b> brilla con 3 o 4 jugadores; para pareja, mejor un juego de cartas como Exploding Kittens o Liar's UNO.</li>
+      <li><b>Fechas:</b> para Reyes, pide con margen y revisa la entrega estimada en la ficha del producto.</li>
+    </ul></div>
+  </div>
+</section>
+
 <section class="guides" id="guias">
   <h2>Guías rápidas para acertar</h2>
   <div class="guide-grid">
@@ -335,7 +374,7 @@
     <summary>¿Se puede devolver un regalo comprado en Amazon?</summary>
     <p>Sí, Amazon permite devolver la mayoría de los productos en un plazo de 30 días, un plazo que además se amplía en Navidad. Comprueba las condiciones de devolución en la página del producto en Amazon antes de comprar.</p>
   </details>
-  <p class="note">Actualizado: 20 de diciembre de 2026</p>
+  <p class="note">Actualizado: 22 de diciembre de 2026</p>
 </section>
 
 <section class="tips">

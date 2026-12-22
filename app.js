@@ -480,7 +480,7 @@ function countdown() {
   const diff = target - Date.now();
   if (diff <= 0) { el.textContent = "¡Felices Reyes!"; return; }
   const d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000);
-  el.textContent = d + " días, " + h + " h y " + m + " min para Reyes";
+  el.innerHTML = "👑 Faltan <b>" + d + " días</b>, " + h + " h y " + m + " min para Reyes";
 }
 
 document.addEventListener("keydown", (e) => {
