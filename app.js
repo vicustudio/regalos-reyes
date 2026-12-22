@@ -87,7 +87,6 @@ const CAT_LABEL = { tech:"Tecnología", hogar:"Hogar y cocina", juegos:"Juegos",
 const PERSON_LABEL = { madre:"Madre", padre:"Padre", pareja:"Pareja", amigo:"Amigo/a", nino:"Niño/a", abuelos:"Abuelos" };
 
 let state = { person:"", budget:"", interest:"", cat:"", search:"", sort:"relevance", favOnly:false };
-const FALLBACK_IMG = "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80";
 const FAV_KEY = "regalos-favoritos";
 
 function getFavs() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { return []; } }
@@ -152,8 +151,8 @@ function render(list, elId) {
     <article class="card">
       <div class="card-top"><span class="badge">${CAT_LABEL[p.cat] || p.cat}</span><span class="price">${p.priceLabel}</span></div>
       ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
-      <a class="card-img-link" href="producto/${slugify(p.name)}.html"><img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"></a>
-      <h3><a href="producto/${slugify(p.name)}.html">${p.name}</a></h3>
+      <a class="card-img-link" href="producto/${slugify(p.name)}"><img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img"></a>
+      <h3><a href="producto/${slugify(p.name)}">${p.name}</a></h3>
       <p>${p.why}</p>
       ${p.for && p.for.length ? `<p class="card-for">Para: ${p.for.map(f => PERSON_LABEL[f] || f).join(" · ")}</p>` : ""}
       ${p.points && p.points.length ? `<ul class="card-points">${p.points.map(pt => `<li>${pt}</li>`).join("")}</ul>` : ""}
@@ -314,7 +313,7 @@ function renderCats() {
     const first = items.find(p => p.name === coverName) || items[0];
     const n = items.length;
     return `<button type="button" class="cat-card" onclick="filterByCat('${cat}')">`
-      + `<img src="${first.img}" alt="${CAT_LABEL[cat]}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">`
+      + `<img src="${first.img}" alt="${CAT_LABEL[cat]}" loading="lazy">`
       + `<span>${CAT_LABEL[cat]}</span><small>${n} ${n === 1 ? "idea" : "ideas"}</small></button>`;
   }).join("");
 }

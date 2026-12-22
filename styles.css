@@ -220,7 +220,7 @@ section[id]{scroll-margin-top:76px}
 .footer-brand p{color:#d1d5db;font-size:15px}
 .footer-logo{height:58px;width:auto}
 .footer-col h3{color:#fff;font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;font-family:"Public Sans",system-ui,sans-serif}
-.footer-col a{display:block;color:#c7d2e8;text-decoration:none;margin:7px 0;font-size:15px}
+.footer-col a{display:block;color:#c7d2e8;text-decoration:none;margin:2px 0;padding:8px 0;font-size:15px}
 .footer-col a:hover{color:var(--gold2)}
 .footer-legal{max-width:1020px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#9ca3af;font-size:13px}
 .footer-legal p{margin:6px 0}
@@ -257,3 +257,12 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:nowrap}
 .urgency{font-weight:700;font-size:15px;margin:0;color:#dbe3f3}
+
+/* Top 10 estático (enlaces para buscadores) y guías en fichas de producto */
+.top10-static{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.top10-static a{display:inline-block;padding:8px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:600;background:#fff}
+.top10-static a:hover{background:var(--gold);color:#fff}
+.guides-links{margin:28px 0;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.guides-links h2{margin-top:0}
+.guides-links ul{margin:10px 0 0;padding-left:20px}
+.guides-links a{color:var(--navy);font-weight:600}

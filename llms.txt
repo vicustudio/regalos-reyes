@@ -2,10 +2,16 @@
 
 > Tienda de ideas de regalo para Reyes en español, en https://elregalazo.com/. 64 productos con foto, rango de precio y enlace para comprar en Amazon.es. Cada producto tiene su propia página con detalles, productos relacionados y datos estructurados.
 
+Actualizado: 2026-12-22. El Día de Reyes es el 6 de enero de 2027.
+
+## Envío y entrega
+
+Con Amazon Prime, la mayoría de los pedidos suele llegar en 1-2 días. Comprueba la fecha de entrega exacta que muestra Amazon en cada producto antes de comprar, porque no hay una fecha límite única para todos los productos.
+
 ## Páginas
 
 - [Inicio: buscador y recomendador de regalos de Reyes](https://elregalazo.com/): cabecera con buscador, Top 10 de los más vendidos, categorías con foto, quiz en 3 preguntas (para quién, presupuesto, gustos), buscador, orden por precio, favoritos, cuenta atrás para el 6 de enero de 2027, generador secreto de Amigo Invisible, guías por persona y preguntas frecuentes.
-- [Páginas de producto](https://elregalazo.com/producto/echo-dot-con-alexa.html): una por producto en /producto/<slug>.html, con foto, descripción, rango de precio, botón de compra en Amazon y 4 productos relacionados de la misma categoría.
+- [Páginas de producto](https://elregalazo.com/producto/echo-dot-con-alexa): una por producto en /producto/<slug>, con foto, descripción, rango de precio, botón de compra en Amazon y 4 productos relacionados de la misma categoría.
 
 ## Contenido
 
@@ -16,17 +22,84 @@
 - Generador de Amigo Invisible: el sorteo es secreto; cada participante ve solo a quién le toca regalar.
 - Aviso: los enlaces a Amazon.es son enlaces de afiliado. Los precios cambian a diario; el precio final es el de Amazon.
 
+## Los 64 productos
+
+- Echo Dot con Alexa — 25-50 € — https://elregalazo.com/producto/echo-dot-con-alexa
+- Nintendo Switch 2 — más de 100 € — https://elregalazo.com/producto/nintendo-switch-2
+- Kindle Paperwhite 16 GB — 50-100 € — https://elregalazo.com/producto/kindle-paperwhite-16-gb
+- JBL Flip 7, altavoz Bluetooth — 50-100 € — https://elregalazo.com/producto/jbl-flip-7-altavoz-bluetooth
+- Cascos Soundcore Q20i con cancelación de ruido — 25-50 € — https://elregalazo.com/producto/cascos-soundcore-q20i-con-cancelacion-de-ruido
+- Fire TV Stick 4K Plus — 25-50 € — https://elregalazo.com/producto/fire-tv-stick-4k-plus
+- Freidora de aire Cosori 5,7 L — 50-100 € — https://elregalazo.com/producto/freidora-de-aire-cosori-5-7-l
+- Vaso térmico Stanley Quencher 1,18 L — 25-50 € — https://elregalazo.com/producto/vaso-termico-stanley-quencher-1-18-l
+- Cafetera De'Longhi Dedica Style — más de 100 € — https://elregalazo.com/producto/cafetera-de-longhi-dedica-style
+- Manta eléctrica para el sofá — 25-50 € — https://elregalazo.com/producto/manta-electrica-para-el-sofa
+- Catan, juego de mesa — 25-50 € — https://elregalazo.com/producto/catan-juego-de-mesa
+- Exploding Kittens, juego de cartas — menos de 25 € — https://elregalazo.com/producto/exploding-kittens-juego-de-cartas
+- Liar's UNO, juego de cartas — menos de 25 € — https://elregalazo.com/producto/liar-s-uno-juego-de-cartas
+- LEGO Botanicals, plantas de construcción — 25-50 € — https://elregalazo.com/producto/lego-botanicals-plantas-de-construccion
+- Peluche interactivo Grogu (Star Wars) — 50-100 € — https://elregalazo.com/producto/peluche-interactivo-grogu-star-wars
+- Kit de robótica Betabot — 25-50 € — https://elregalazo.com/producto/kit-de-robotica-betabot
+- Set de construcción Lamborghini Hot Wheels — 50-100 € — https://elregalazo.com/producto/set-de-construccion-lamborghini-hot-wheels
+- Lancôme La Vie Est Belle, eau de parfum — 50-100 € — https://elregalazo.com/producto/lancome-la-vie-est-belle-eau-de-parfum
+- Set de perfume / discovery set — 25-50 € — https://elregalazo.com/producto/set-de-perfume-discovery-set
+- Calendario de adviento de maquillaje — 25-50 € — https://elregalazo.com/producto/calendario-de-adviento-de-maquillaje
+- Reloj Casio Collection clásico — 25-50 € — https://elregalazo.com/producto/reloj-casio-collection-clasico
+- Pack de 3 bóxers Calvin Klein — 25-50 € — https://elregalazo.com/producto/pack-de-3-boxers-calvin-klein
+- Bufanda de cachemira — 50-100 € — https://elregalazo.com/producto/bufanda-de-cachemira
+- Zapatillas Skechers Uno Stand On Air — 50-100 € — https://elregalazo.com/producto/zapatillas-skechers-uno-stand-on-air
+- Xiaomi Smart Band 11 — 25-50 € — https://elregalazo.com/producto/xiaomi-smart-band-11
+- Kit de matcha para preparar en casa — menos de 25 € — https://elregalazo.com/producto/kit-de-matcha-para-preparar-en-casa
+- Pack de 15 salsas picantes del mundo — 25-50 € — https://elregalazo.com/producto/pack-de-15-salsas-picantes-del-mundo
+- Turrones El Almendro + bombones Lindor — menos de 25 € — https://elregalazo.com/producto/turrones-el-almendro-bombones-lindor
+- Vela aromática Marshmallow / de invierno — menos de 25 € — https://elregalazo.com/producto/vela-aromatica-marshmallow-de-invierno
+- Agenda Moleskine 2027 — menos de 25 € — https://elregalazo.com/producto/agenda-moleskine-2027
+- Libro 'La hora antes del alba', Isabel Allende — menos de 25 € — https://elregalazo.com/producto/libro-la-hora-antes-del-alba-isabel-allende
+- Mancuernas ajustables 2 en 1 — 50-100 € — https://elregalazo.com/producto/mancuernas-ajustables-2-en-1
+- Esterilla de yoga antideslizante — menos de 25 € — https://elregalazo.com/producto/esterilla-de-yoga-antideslizante
+- Set de bandas elásticas de resistencia — menos de 25 € — https://elregalazo.com/producto/set-de-bandas-elasticas-de-resistencia
+- Mochila de senderismo 30 L — 25-50 € — https://elregalazo.com/producto/mochila-de-senderismo-30-l
+- Cama ortopédica para perro — 25-50 € — https://elregalazo.com/producto/cama-ortopedica-para-perro
+- Rascador torre para gatos — 50-100 € — https://elregalazo.com/producto/rascador-torre-para-gatos
+- Juguete interactivo dispensador de premios para perros — menos de 25 € — https://elregalazo.com/producto/juguete-interactivo-dispensador-de-premios-para-perros
+- Manta de actividades para bebés — 25-50 € — https://elregalazo.com/producto/manta-de-actividades-para-bebes
+- Juguete de madera Montessori apilable — menos de 25 € — https://elregalazo.com/producto/juguete-de-madera-montessori-apilable
+- Cámara vigilabebés con wifi — 50-100 € — https://elregalazo.com/producto/camara-vigilabebes-con-wifi
+- Soporte portátil ajustable para portátil — menos de 25 € — https://elregalazo.com/producto/soporte-portatil-ajustable-para-portatil
+- Teclado mecánico inalámbrico — 50-100 € — https://elregalazo.com/producto/teclado-mecanico-inalambrico
+- Lámpara de escritorio LED con carga USB — 25-50 € — https://elregalazo.com/producto/lampara-de-escritorio-led-con-carga-usb
+- Micrófono USB para podcast y streaming — 50-100 € — https://elregalazo.com/producto/microfono-usb-para-podcast-y-streaming
+- Tocadiscos de vinilo con altavoces — más de 100 € — https://elregalazo.com/producto/tocadiscos-de-vinilo-con-altavoces
+- Ukulele soprano para principiantes — 25-50 € — https://elregalazo.com/producto/ukulele-soprano-para-principiantes
+- Trípode flexible para móvil con mando — menos de 25 € — https://elregalazo.com/producto/tripode-flexible-para-movil-con-mando
+- Marco de fotos digital wifi 10 pulgadas — 50-100 € — https://elregalazo.com/producto/marco-de-fotos-digital-wifi-10-pulgadas
+- Mochila para cámara réflex — 25-50 € — https://elregalazo.com/producto/mochila-para-camara-reflex
+- Kit de cultivo de hierbas aromáticas — menos de 25 € — https://elregalazo.com/producto/kit-de-cultivo-de-hierbas-aromaticas
+- Set de herramientas de jardinería — 25-50 € — https://elregalazo.com/producto/set-de-herramientas-de-jardineria
+- Luces solares LED para jardín (pack) — menos de 25 € — https://elregalazo.com/producto/luces-solares-led-para-jardin-pack
+- Mando inalámbrico para PS5 — 50-100 € — https://elregalazo.com/producto/mando-inalambrico-para-ps5
+- Auriculares gaming con micrófono — 25-50 € — https://elregalazo.com/producto/auriculares-gaming-con-microfono
+- Teclado gaming RGB mecánico — 50-100 € — https://elregalazo.com/producto/teclado-gaming-rgb-mecanico
+- Libro 'Hábitos atómicos', James Clear — menos de 25 € — https://elregalazo.com/producto/libro-habitos-atomicos-james-clear
+- Libro 'El principito', edición ilustrada — menos de 25 € — https://elregalazo.com/producto/libro-el-principito-edicion-ilustrada
+- Libro 'La sombra del viento', Carlos Ruiz Zafón — menos de 25 € — https://elregalazo.com/producto/libro-la-sombra-del-viento-carlos-ruiz-zafon
+- Secador de pelo iónico — 50-100 € — https://elregalazo.com/producto/secador-de-pelo-ionico
+- Pistola de masaje muscular — 50-100 € — https://elregalazo.com/producto/pistola-de-masaje-muscular
+- Batidora de vaso potente — 50-100 € — https://elregalazo.com/producto/batidora-de-vaso-potente
+- Set de cuchillos de cocina profesionales — 50-100 € — https://elregalazo.com/producto/set-de-cuchillos-de-cocina-profesionales
+- Cámara instantánea Fujifilm Instax — 50-100 € — https://elregalazo.com/producto/camara-instantanea-fujifilm-instax
+
 ## Páginas de la tienda
-- Quiénes somos: https://elregalazo.com/quienes-somos.html
-- Contacto: https://elregalazo.com/contacto.html
-- Aviso legal: https://elregalazo.com/aviso-legal.html
-- Política de privacidad: https://elregalazo.com/politica-privacidad.html
-- Política de cookies: https://elregalazo.com/politica-cookies.html
-- Cada producto tiene su propia página en https://elregalazo.com/producto/<slug>.html
+- Quiénes somos: https://elregalazo.com/quienes-somos
+- Contacto: https://elregalazo.com/contacto
+- Aviso legal: https://elregalazo.com/aviso-legal
+- Política de privacidad: https://elregalazo.com/politica-privacidad
+- Política de cookies: https://elregalazo.com/politica-cookies
+- Cada producto tiene su propia página en https://elregalazo.com/producto/<slug>
 
 ## Guías para acertar
-- Regalos para madre: https://elregalazo.com/guias/madre.html
-- Regalos para padre: https://elregalazo.com/guias/padre.html
-- Regalos para pareja: https://elregalazo.com/guias/pareja.html
-- Regalos para niños: https://elregalazo.com/guias/ninos.html
-- Regalos por menos de 25 €: https://elregalazo.com/guias/menos-de-25-euros.html
+- Regalos para madre: https://elregalazo.com/guias/madre
+- Regalos para padre: https://elregalazo.com/guias/padre
+- Regalos para pareja: https://elregalazo.com/guias/pareja
+- Regalos para niños: https://elregalazo.com/guias/ninos
+- Regalos por menos de 25 €: https://elregalazo.com/guias/menos-de-25-euros
