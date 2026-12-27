@@ -59,10 +59,10 @@
 <h2>1. Cookies propias</h2>
 <p>Usamos el almacenamiento local de tu navegador (no cookies) para recordar tus productos favoritos y que el sorteo de Amigo Invisible funcione. Esos datos no salen de tu dispositivo y puedes borrarlos cuando quieras desde los ajustes de tu navegador.</p>
 <h2>2. Cookies de terceros</h2>
-<p>Al pulsar enlaces a Amazon.es, Amazon puede instalar sus propias cookies en tu navegador según su política de cookies. Esta web no instala cookies de publicidad ni de seguimiento de terceros por sí misma.</p>
+<p>Al pulsar enlaces a Amazon.es, Amazon puede instalar sus propias cookies en tu navegador según su política de cookies. Esta web no instala cookies de publicidad ni de seguimiento de terceros por sí misma. Para contar las visitas y los clics en los enlaces usamos Vercel Web Analytics, que no utiliza cookies.</p>
 <h2>3. Cómo gestionarlas</h2>
 <p>Puedes borrar o bloquear las cookies desde la configuración de tu navegador (Chrome, Safari, Firefox, etc.). Si las bloqueas, la web seguirá funcionando, salvo que se borrarán tus favoritos guardados.</p>
-<p class="note">Última actualización: 20 de diciembre de 2026.</p>
+<p class="note">Última actualización: 27 de diciembre de 2026.</p>
 </main>
 <footer class="site-footer">
   <div class="footer-grid">
@@ -99,5 +99,6 @@
 
 <script>document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());</script>
 <script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var h=document.querySelector('header.topbar');h.classList.remove('menu-open','search-open');var b=document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰';}}});</script>
+<script src="/medir.js" defer></script>
 </body>
 </html>

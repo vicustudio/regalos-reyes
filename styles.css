@@ -135,6 +135,13 @@ section[id]{scroll-margin-top:76px}
 .amigo textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;font-family:inherit;resize:vertical;margin-bottom:12px;background:var(--chip);color:var(--ink)}
 .amigo textarea:focus{outline:none;border-color:var(--gold)}
 .amigo-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.amigo-budget{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}
+.amigo-budget select{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;background:var(--chip);color:var(--ink)}
+.amigo-organiza[hidden]{display:none}
+#amigoResult{scroll-margin-top:80px}
+.amigo-ideas-title{margin:22px 0 12px;scroll-margin-top:80px}
+.amigo-more{margin-top:16px}
+.quiz h3{margin:18px 0 10px;font-size:1.15rem}
 .amigo-list{list-style:none;padding:0;margin:0 0 10px}
 .amigo-list li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-weight:600}
 .amigo-reveal{background:#fdf6e3;border:2px solid var(--gold);border-radius:16px;padding:20px;margin-top:14px;text-align:center}
@@ -266,3 +273,13 @@ html{scroll-behavior:smooth}
 .guides-links h2{margin-top:0}
 .guides-links ul{margin:10px 0 0;padding-left:20px}
 .guides-links a{color:var(--navy);font-weight:600}
+
+/* ---------- Móvil: cuestionario más arriba y fichas sin desbordar ---------- */
+.product-hero>*{min-width:0}
+.product-img{max-width:100%}
+.product-info .card-actions{flex-wrap:wrap;padding:0 0 12px}
+@media(max-width:700px){
+  .hero .collage,.hero .hero-stats{display:none}
+  .hero-in{padding:28px 20px 24px}
+  #amigoResult,.amigo-ideas-title{scroll-margin-top:125px}
+}

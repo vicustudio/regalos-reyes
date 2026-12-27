@@ -24,7 +24,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200&q=80">
 <link rel="canonical" href="https://elregalazo.com/">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -181,7 +181,6 @@
         <div><b>16</b><span>categorías</span></div>
         <div><b>30 seg</b><span>y tienes tu regalo</span></div>
       </div>
-      <p class="hero-quiz-link">¿No sabes por dónde empezar? <a href="#quiz">Haz el quiz de 30 segundos →</a></p>
     </div>
     <div class="collage" aria-hidden="true">
       <img src="images/01.jpg" alt="">
@@ -194,6 +193,43 @@
 <div class="trust-bar">🔒 Compra segura en Amazon &nbsp;·&nbsp; 🚚 Envío rápido &nbsp;·&nbsp; ↩️ Devoluciones en Amazon &nbsp;·&nbsp; 🎁 64 ideas de regalo</div>
 
 <main id="main">
+<section id="quiz" class="quiz">
+  <h2>Encuentra el regalo en 3 preguntas</h2>
+  <p>Puedes contestar una, dos o las tres.</p>
+  <h3>1 · ¿Para quién es?</h3>
+  <div class="chips" id="personChips">
+    <button onclick="setFilter('person','madre',this)">Madre</button>
+    <button onclick="setFilter('person','padre',this)">Padre</button>
+    <button onclick="setFilter('person','pareja',this)">Pareja</button>
+    <button onclick="setFilter('person','amigo',this)">Amigo/a</button>
+    <button onclick="setFilter('person','nino',this)">Niño/a</button>
+    <button onclick="setFilter('person','abuelos',this)">Abuelos</button>
+  </div>
+
+  <h3>2 · ¿Cuánto quieres gastar?</h3>
+  <div class="chips" id="budgetChips">
+    <button onclick="setFilter('budget','1',this)">Menos de 25 €</button>
+    <button onclick="setFilter('budget','2',this)">25 – 50 €</button>
+    <button onclick="setFilter('budget','3',this)">50 – 100 €</button>
+    <button onclick="setFilter('budget','4',this)">Más de 100 €</button>
+  </div>
+
+  <h3>3 · ¿Qué le gusta?</h3>
+  <div class="chips" id="interestChips">
+    <button onclick="setFilter('interest','tech',this)">Tecnología</button>
+    <button onclick="setFilter('interest','cocina',this)">Cocina</button>
+    <button onclick="setFilter('interest','juegos',this)">Juegos</button>
+    <button onclick="setFilter('interest','lectura',this)">Lectura</button>
+    <button onclick="setFilter('interest','deporte',this)">Deporte</button>
+    <button onclick="setFilter('interest','belleza',this)">Belleza</button>
+    <button onclick="setFilter('interest','musica',this)">Música</button>
+    <button onclick="setFilter('interest','hogar',this)">Hogar</button>
+  </div>
+
+  <button class="btn primary big" id="quizResultsBtn" onclick="applyFilters()">Ver mis regalos 🎁</button>
+  <button class="btn ghost" onclick="showAll()">Ver todas las ideas</button>
+</section>
+
 <section id="top10Section">
   <h2>Los más vendidos 👑</h2>
   <p>Los regalos más vendidos y buscados de este año. Pulsa en cualquiera para verlo en detalle.</p>
@@ -225,41 +261,6 @@
     <article class="step"><span class="step-num">2</span><h3>Filtra y compara</h3><p>Ve solo las ideas que encajan, con foto, precio orientativo y lo mejor de cada regalo.</p></article>
     <article class="step"><span class="step-num">3</span><h3>Compra en Amazon</h3><p>Terminas la compra en Amazon con envío rápido y devoluciones. Sin registros ni intermediarios.</p></article>
   </div>
-</section>
-
-<section id="quiz" class="quiz">
-  <h2>1 · ¿Para quién es?</h2>
-  <div class="chips" id="personChips">
-    <button onclick="setFilter('person','madre',this)">Madre</button>
-    <button onclick="setFilter('person','padre',this)">Padre</button>
-    <button onclick="setFilter('person','pareja',this)">Pareja</button>
-    <button onclick="setFilter('person','amigo',this)">Amigo/a</button>
-    <button onclick="setFilter('person','nino',this)">Niño/a</button>
-    <button onclick="setFilter('person','abuelos',this)">Abuelos</button>
-  </div>
-
-  <h2>2 · ¿Cuánto quieres gastar?</h2>
-  <div class="chips" id="budgetChips">
-    <button onclick="setFilter('budget','1',this)">Menos de 25 €</button>
-    <button onclick="setFilter('budget','2',this)">25 – 50 €</button>
-    <button onclick="setFilter('budget','3',this)">50 – 100 €</button>
-    <button onclick="setFilter('budget','4',this)">Más de 100 €</button>
-  </div>
-
-  <h2>3 · ¿Qué le gusta?</h2>
-  <div class="chips" id="interestChips">
-    <button onclick="setFilter('interest','tech',this)">Tecnología</button>
-    <button onclick="setFilter('interest','cocina',this)">Cocina</button>
-    <button onclick="setFilter('interest','juegos',this)">Juegos</button>
-    <button onclick="setFilter('interest','lectura',this)">Lectura</button>
-    <button onclick="setFilter('interest','deporte',this)">Deporte</button>
-    <button onclick="setFilter('interest','belleza',this)">Belleza</button>
-    <button onclick="setFilter('interest','musica',this)">Música</button>
-    <button onclick="setFilter('interest','hogar',this)">Hogar</button>
-  </div>
-
-  <button class="btn primary big" id="quizResultsBtn" onclick="applyFilters()">Ver mis regalos 🎁</button>
-  <button class="btn ghost" onclick="showAll()">Ver todas las ideas</button>
 </section>
 
 <section id="resultsSection" class="results">
@@ -300,10 +301,20 @@
 
 <section class="amigo" id="amigo">
   <h2>Generador de Amigo Invisible 🎁</h2>
-  <p>Escribe los nombres de los participantes, uno por línea, y haz el sorteo. Nadie se regalará a sí mismo y <strong>nadie verá el regalo de los demás</strong>: envía a cada uno su enlace secreto por WhatsApp y al abrirlo verá solo a quién le toca regalar. También podéis pasar el móvil y que cada uno pulse su nombre.</p>
+  <p class="amigo-organiza">Escribe los nombres de los participantes, uno por línea, y haz el sorteo. Nadie se regalará a sí mismo y <strong>nadie verá el regalo de los demás</strong>: envía a cada uno su enlace secreto por WhatsApp y al abrirlo verá solo a quién le toca regalar, con ideas de tu presupuesto. También podéis pasar el móvil y que cada uno pulse su nombre.</p>
+  <div class="amigo-organiza">
   <textarea id="amigoNames" rows="6" placeholder="Ana&#10;Luis&#10;Marta&#10;Pedro"></textarea>
+  <label class="amigo-budget" for="amigoBudget">Presupuesto por regalo
+    <select id="amigoBudget">
+      <option value="">Sin decidir</option>
+      <option value="1">Menos de 25 €</option>
+      <option value="2">25-50 €</option>
+      <option value="3">50-100 €</option>
+    </select>
+  </label>
   <div class="amigo-buttons">
     <button class="btn primary" type="button" onclick="drawAmigo()">Hacer el sorteo</button>
+  </div>
   </div>
   <div id="amigoResult"></div>
 </section>
@@ -465,6 +476,7 @@
 </footer>
 
 <div id="toast" class="toast" hidden></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
+<script src="/medir.js" defer></script>
 </body>
 </html>
