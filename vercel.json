@@ -11,6 +11,16 @@
       "source": "/producto/fire-tv-stick-4k.html",
       "destination": "/producto/fire-tv-stick-4k-plus",
       "permanent": true
+    },
+    {
+      "source": "/producto/set-de-construccion-lamborghini-hot-wheels",
+      "destination": "/producto/coche-lamborghini-countach-de-hot-wheels",
+      "permanent": true
+    },
+    {
+      "source": "/producto/set-de-construccion-lamborghini-hot-wheels.html",
+      "destination": "/producto/coche-lamborghini-countach-de-hot-wheels",
+      "permanent": true
     }
   ]
 }
