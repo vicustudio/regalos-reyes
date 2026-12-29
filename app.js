@@ -24,35 +24,33 @@ function slugify(name) {
 // Precio: 1 = menos de 25€, 2 = 25-50€, 3 = 50-100€, 4 = más de 100€
 // Comisión orientativa Amazon.es: moda 6%, hogar/libros 5%, belleza/deporte 4%, resto 3%, videojuegos 1%
 const PRODUCTS = [
-  { name: "Echo Dot con Alexa", img: "images/01.jpg", badge: "★ Más vendido", cat: "tech", price: 2, priceLabel: "25-50 €", for: ["madre","padre","pareja","amigo","abuelos"], tags: ["tech","musica","hogar"], why: "El regalo tech más vendido: música, temporizadores y domótica por poco dinero.", query: "Echo Dot Alexa", asin: "B09B8RF4PY", points: ["Control por voz","Música y domótica","Tamaño compacto"] },
-  { name: "Nintendo Switch 2", img: "images/02.jpg", badge: "★ Más vendido", cat: "juegos", price: 4, priceLabel: "Más de 100 €", for: ["nino","pareja","amigo"], tags: ["juegos","tech"], why: "El regalo estrella de estas Navidades para jugar en familia.", query: "Nintendo Switch 2", asin: "B0F3GWXLTS", points: ["Juego en familia","Portátil y sobremesa","Para jugar juntos"] },
-  { name: "Kindle Paperwhite 16 GB", img: "images/03.jpg", badge: "★ Más vendido", cat: "tech", price: 3, priceLabel: "50-100 €", for: ["madre","padre","pareja","abuelos"], tags: ["lectura","tech"], why: "Para quien lee mucho: ligero, con luz y batería para semanas.", query: "Kindle Paperwhite", asin: "B0CFPWLGF2", points: ["Ligero y con luz","Batería para semanas","16 GB de libros"] },
-  { name: "JBL Flip 7, altavoz Bluetooth", img: "images/04.jpg", badge: "★ Más vendido", cat: "tech", price: 3, priceLabel: "50-100 €", for: ["pareja","amigo","nino"], tags: ["musica","tech","deporte"], why: "Sonido grande en tamaño pequeño, resistente al agua.", query: "JBL Flip 7 altavoz bluetooth", asin: "B0DXKMXPXW", points: ["Resistente al agua","Sonido grande y potente","Tamaño portátil"] },
+  { name: "Echo Dot con Alexa", img: "images/01.jpg", badge: "Favorito", cat: "tech", price: 2, priceLabel: "25-50 €", for: ["madre","padre","pareja","amigo","abuelos"], tags: ["tech","musica","hogar"], why: "Música, temporizadores y control de la casa con la voz.", query: "Echo Dot Alexa", asin: "B09B8RF4PY", points: ["Control por voz","Música y domótica","Tamaño compacto"] },
+  { name: "Nintendo Switch 2", img: "images/02.jpg", badge: "Favorito", cat: "juegos", price: 4, priceLabel: "Más de 100 €", for: ["nino","pareja","amigo"], tags: ["juegos","tech"], why: "Para jugar en la tele, en la mesa o en el sofá.", query: "Nintendo Switch 2", asin: "B0F3GWXLTS", points: ["Juego en familia","Portátil y sobremesa","Para jugar juntos"] },
+  { name: "Kindle Paperwhite 16 GB", img: "images/03.jpg", badge: "Favorito", cat: "tech", price: 3, priceLabel: "50-100 €", for: ["madre","padre","pareja","abuelos"], tags: ["lectura","tech"], why: "Para quien lee mucho: ligero, con luz y batería para semanas.", query: "Kindle Paperwhite", asin: "B0CFPWLGF2", points: ["Ligero y con luz","Batería para semanas","16 GB de libros"] },
+  { name: "JBL Flip 7, altavoz Bluetooth", img: "images/04.jpg", badge: "Favorito", cat: "tech", price: 3, priceLabel: "50-100 €", for: ["pareja","amigo","nino"], tags: ["musica","tech","deporte"], why: "Sonido grande en tamaño pequeño, resistente al agua.", query: "JBL Flip 7 altavoz bluetooth", asin: "B0DXKMXPXW", points: ["Resistente al agua","Sonido grande y potente","Tamaño portátil"] },
   { name: "Cascos Soundcore Q20i con cancelación de ruido", img: "images/05.jpg", cat: "tech", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","padre","madre"], tags: ["musica","tech"], why: "Buena relación calidad-precio para viajar y trabajar.", query: "Soundcore Q20i cascos cancelacion ruido", asin: "B0C3HCD34R", points: ["Cancelación de ruido","40 h de batería","Ideal para viajar"] },
   { name: "Fire TV Stick 4K Plus", img: "images/06.jpg", cat: "tech", price: 2, priceLabel: "25-50 €", for: ["padre","madre","abuelos","pareja"], tags: ["tech","hogar"], why: "Convierte cualquier tele en Smart TV en 2 minutos.", query: "Fire TV Stick 4K Plus", points: ["4K con Dolby Vision","Wi-Fi 6","Mando por voz Alexa"] },
-  { name: "Freidora de aire Cosori 5,7 L", img: "images/07.jpg", badge: "★ Más vendido", cat: "hogar", price: 3, priceLabel: "50-100 €", for: ["madre","padre","pareja","abuelos"], tags: ["cocina","hogar"], why: "La más comprada en España: cocina rápido, con poco aceite.", query: "Cosori freidora de aire 5,7 L", asin: "B07N8N6C85", points: ["5,7 L de capacidad","Cocina con poco aceite","Rápida y versátil"] },
-  { name: "Vaso térmico Stanley Quencher 1,18 L", img: "images/08.jpg", cat: "hogar", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","madre"], tags: ["deporte","hogar"], why: "El vaso que quieren todos: mantiene el frío horas.", query: "Stanley Quencher 1,18 L", asin: "B0D2ZBCYLL", points: ["Mantiene el frío horas","1,18 L de capacidad","Para llevar siempre"] },
+  { name: "Freidora de aire Cosori 5,7 L", img: "images/07.jpg", badge: "Favorito", cat: "hogar", price: 3, priceLabel: "50-100 €", for: ["madre","padre","pareja","abuelos"], tags: ["cocina","hogar"], why: "Cocina rápido y con poco aceite.", query: "Cosori freidora de aire 5,7 L", asin: "B07N8N6C85", points: ["5,7 L de capacidad","Cocina con poco aceite","Rápida y versátil"] },
+  { name: "Vaso térmico Stanley Quencher 1,18 L", img: "images/08.jpg", cat: "hogar", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","madre"], tags: ["deporte","hogar"], why: "Mantiene la bebida fría durante horas.", query: "Stanley Quencher 1,18 L", asin: "B0D2ZBCYLL", points: ["Mantiene el frío horas","1,18 L de capacidad","Para llevar siempre"] },
   { name: "Cafetera De'Longhi Dedica Style", img: "images/09.jpg", cat: "hogar", price: 4, priceLabel: "Más de 100 €", for: ["padre","madre","pareja"], tags: ["cocina","hogar"], why: "Espresso de verdad en una cocina pequeña.", query: "De'Longhi Dedica Style cafetera espresso", asin: "B06X3ZWVZ7", points: ["Espresso de verdad","Diseño compacto","Para amantes del café"] },
-  { name: "Manta eléctrica para el sofá", img: "images/10.jpg", cat: "hogar", price: 2, priceLabel: "25-50 €", for: ["madre","abuelos","pareja"], tags: ["hogar"], why: "Cocooning total: calor en el sofá durante todo el invierno.", query: "manta electrica sofa", points: ["Calor en el sofá","Para el invierno","Cocooning en casa"] },
-  { name: "Catan, juego de mesa", img: "images/11.jpg", badge: "★ Más vendido", cat: "juegos", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","nino","padre"], tags: ["juegos"], why: "El juego de mesa familiar por excelencia.", query: "Catan juego de mesa Devir", asin: "B006CZ0LGA", points: ["Juego familiar clásico","Estrategia y negociación","De 3 a 4 jugadores"] },
+  { name: "Manta eléctrica para el sofá", img: "images/10.jpg", cat: "hogar", price: 2, priceLabel: "25-50 €", for: ["madre","abuelos","pareja"], tags: ["hogar"], why: "Calor en el sofá durante todo el invierno.", query: "manta electrica sofa", points: ["Calor en el sofá","Para el invierno","Para tardes de sofá"] },
+  { name: "Catan, juego de mesa", img: "images/11.jpg", badge: "Favorito", cat: "juegos", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","nino","padre"], tags: ["juegos"], why: "El juego de mesa familiar por excelencia.", query: "Catan juego de mesa Devir", asin: "B006CZ0LGA", points: ["Juego familiar clásico","Estrategia y negociación","De 3 a 4 jugadores"] },
   { name: "Exploding Kittens, juego de cartas", img: "images/12.jpg", badge: "Última hora", cat: "juegos", price: 1, priceLabel: "Menos de 25 €", for: ["amigo","pareja","nino"], tags: ["juegos"], why: "Detalle barato, divertido y perfecto para amigo invisible.", query: "Exploding Kittens juego cartas", asin: "B09ZLVN5HS", points: ["Partidas rápidas y divertidas","Ideal amigo invisible","Detalle para regalar"] },
-  { name: "Liar's UNO, juego de cartas", img: "images/13.jpg", badge: "Última hora", cat: "juegos", price: 1, priceLabel: "Menos de 25 €", for: ["nino","amigo","pareja"], tags: ["juegos"], why: "Uno de los juguetes más deseados de Navidad 2026.", query: "Liar's UNO Mattel", asin: "B0FDH1CS2D", points: ["El UNO con faroles","Para toda la familia","Partidas muy divertidas"] },
-  { name: "LEGO Botanicals, plantas de construcción", img: "images/14.jpg", badge: "★ Más vendido", cat: "juegos", price: 2, priceLabel: "25-50 €", for: ["madre","pareja","amigo"], tags: ["juegos","hogar"], why: "Plantas que no se mueren y quedan preciosas en casa.", query: "LEGO Botanicals plantas", points: ["Decoración para casa","Construcción relajante","Sin riego ni cuidados"] },
-  { name: "Peluche interactivo Grogu (Star Wars)", img: "images/15.jpg", cat: "nino", price: 3, priceLabel: "50-100 €", for: ["nino"], tags: ["juegos"], why: "El peluche más pedido por los peques este año.", query: "peluche interactivo Grogu Star Wars", points: ["Peluche interactivo","De Star Wars","Favorito de los peques"] },
-  { name: "Kit de robótica Betabot", img: "images/16.jpg", cat: "nino", price: 2, priceLabel: "25-50 €", for: ["nino"], tags: ["juegos","tech"], why: "Aprenden robótica jugando, uno de los favoritos de Amazon.", query: "kit robotica ninos Betabot", points: ["Robótica para niños","Aprender jugando","Para construir y experimentar"] },
+  { name: "LEGO Botanicals, plantas de construcción", img: "images/14.jpg", badge: "Favorito", cat: "juegos", price: 2, priceLabel: "25-50 €", for: ["madre","pareja","amigo"], tags: ["juegos","hogar"], why: "Plantas que no se mueren y quedan preciosas en casa.", query: "LEGO Botanicals plantas", points: ["Decoración para casa","Construcción relajante","Sin riego ni cuidados"] },
+  { name: "Peluche interactivo Grogu (Star Wars)", img: "images/15.jpg", cat: "nino", price: 3, priceLabel: "50-100 €", for: ["nino"], tags: ["juegos"], why: "Un Grogu blandito para fans de Star Wars.", query: "peluche interactivo Grogu Star Wars", points: ["Peluche interactivo","De Star Wars","Blandito"] },
+  { name: "Kit de robótica Betabot", img: "images/16.jpg", cat: "nino", price: 2, priceLabel: "25-50 €", for: ["nino"], tags: ["juegos","tech"], why: "Se monta, se desmonta y se convierte en otro robot.", query: "kit robotica ninos Betabot", points: ["Robótica para niños","Aprender jugando","Para construir y experimentar"] },
   { name: "Coche Lamborghini Countach de Hot Wheels", img: "images/17.jpg", cat: "nino", price: 1, priceLabel: "Menos de 25 €", for: ["nino"], tags: ["juegos"], why: "Para fans de los coches: pequeño, de metal y para jugar o coleccionar.", query: "Hot Wheels Boulevard Lamborghini Countach", points: ["Para fans de los coches","Carrocería y base de metal","Para jugar o coleccionar"] },
-  { name: "Lancôme La Vie Est Belle, eau de parfum", img: "images/18.jpg", cat: "belleza", price: 3, priceLabel: "50-100 €", for: ["madre","pareja"], tags: ["belleza"], why: "Un clásico que nunca falla como regalo de Reyes.", query: "Lancome La Vie Est Belle eau de parfum", asin: "B008SBKTLI", points: ["Perfume icónico","Eau de parfum","Clásico para regalar"] },
-  { name: "Set de perfume / discovery set", img: "images/19.jpg", cat: "belleza", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","madre"], tags: ["belleza"], why: "Los sets de perfume fueron el tipo de estuche más buscado en 2026.", query: "set perfume regalo mujer", points: ["Para probar varios aromas","Ideal para descubrir","Estuche para regalar"] },
-  { name: "Calendario de adviento de maquillaje", img: "images/20.jpg", cat: "belleza", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","madre"], tags: ["belleza"], why: "24 sorpresas de belleza en un solo regalo.", query: "calendario adviento maquillaje", points: ["Sorpresa cada día","24 días de belleza","Para amantes del maquillaje"] },
-  { name: "Reloj Casio Collection clásico", img: "images/21.jpg", cat: "moda", price: 2, priceLabel: "25-50 €", for: ["padre","pareja","amigo"], tags: ["moda"], why: "El reloj digital clásico que nunca falla.", query: "Casio Collection reloj digital", asin: "B000LAKYW8", points: ["Reloj digital clásico","Diseño atemporal","Para el día a día"] },
+  { name: "Lancôme La Vie Est Belle, eau de parfum", img: "images/18.jpg", cat: "belleza", price: 3, priceLabel: "50-100 €", for: ["madre","pareja"], tags: ["belleza"], why: "Un perfume clásico, reconocible y fácil de regalar.", query: "Lancome La Vie Est Belle eau de parfum", asin: "B008SBKTLI", points: ["Perfume icónico","Eau de parfum","Clásico para regalar"] },
+  { name: "Set de perfume / discovery set", img: "images/19.jpg", cat: "belleza", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","madre"], tags: ["belleza"], why: "Varios aromas para probar antes de decidirse por uno.", query: "set perfume regalo mujer", points: ["Para probar varios aromas","Ideal para descubrir","Estuche para regalar"] },
+  { name: "Reloj Casio Collection clásico", img: "images/21.jpg", cat: "moda", price: 2, priceLabel: "25-50 €", for: ["padre","pareja","amigo"], tags: ["moda"], why: "El digital de toda la vida, ligero y discreto.", query: "Casio Collection reloj digital", asin: "B000LAKYW8", points: ["Reloj digital clásico","Diseño atemporal","Para el día a día"] },
   { name: "Pack de 3 bóxers Calvin Klein", img: "images/22.jpg", cat: "moda", price: 2, priceLabel: "25-50 €", for: ["pareja","padre","amigo"], tags: ["moda"], why: "El básico que siempre se agradece.", query: "Calvin Klein pack 3 boxers hombre", points: ["Pack de 3","Básico imprescindible","Comodidad diaria"] },
-  { name: "Bufanda de cachemira", img: "images/23.jpg", cat: "moda", price: 3, priceLabel: "50-100 €", for: ["madre","pareja","abuelos"], tags: ["moda"], why: "La textura de la temporada: cachemira, suave y calentita.", query: "bufanda cachemira mujer regalo", points: ["Suave y calentita","Cachemira de calidad","Para el invierno"] },
-  { name: "Zapatillas Skechers Uno Stand On Air", img: "images/24.jpg", cat: "moda", price: 3, priceLabel: "50-100 €", for: ["madre","padre","pareja"], tags: ["moda","deporte"], why: "Cómodas para todos los días, de las más regaladas.", query: "Skechers Uno Stand On Air", points: ["Comodidad todo el día","Para caminar a diario","De las más regaladas"] },
-  { name: "Xiaomi Smart Band 11", img: "images/25.jpg", cat: "tech", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","padre","madre"], tags: ["deporte","tech"], why: "La pulsera de actividad más vendida en Amazon.", query: "Xiaomi Smart Band 11", asin: "B0H86XV213", points: ["Pulsera de actividad","Control de actividad diaria","La más vendida"] },
-  { name: "Kit de matcha para preparar en casa", img: "images/26.jpg", badge: "Última hora", cat: "gourmet", price: 1, priceLabel: "Menos de 25 €", for: ["pareja","amigo","madre"], tags: ["cocina","gourmet"], why: "El ritual verde de 2026: matcha en casa, como en cafetería.", query: "kit matcha te ceremonia", points: ["Para amantes del matcha","Ritual verde en casa","Sabor de cafetería"] },
+  { name: "Bufanda de cachemira", img: "images/23.jpg", cat: "moda", price: 3, priceLabel: "50-100 €", for: ["madre","pareja","abuelos"], tags: ["moda"], why: "Suave, calentita y fácil de combinar.", query: "bufanda cachemira mujer regalo", points: ["Suave y calentita","Cachemira de calidad","Para el invierno"] },
+  { name: "Zapatillas Skechers Uno Stand On Air", img: "images/24.jpg", cat: "moda", price: 3, priceLabel: "50-100 €", for: ["madre","padre","pareja"], tags: ["moda","deporte"], why: "Cómodas para caminar todos los días.", query: "Skechers Uno Stand On Air", points: ["Comodidad todo el día","Para caminar a diario","Fáciles de combinar"] },
+  { name: "Xiaomi Smart Band 11", img: "images/25.jpg", cat: "tech", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","padre","madre"], tags: ["deporte","tech"], why: "Controla los pasos, el sueño y el deporte.", query: "Xiaomi Smart Band 11", asin: "B0H86XV213", points: ["Pulsera de actividad","Control de actividad diaria","Ligera"] },
+  { name: "Kit de matcha para preparar en casa", img: "images/26.jpg", badge: "Última hora", cat: "gourmet", price: 1, priceLabel: "Menos de 25 €", for: ["pareja","amigo","madre"], tags: ["cocina","gourmet"], why: "Para preparar matcha en casa como en la cafetería.", query: "kit matcha te ceremonia", points: ["Para amantes del matcha","Ritual verde en casa","Sabor de cafetería"] },
   { name: "Pack de 15 salsas picantes del mundo", img: "images/27.jpg", cat: "gourmet", price: 2, priceLabel: "25-50 €", for: ["amigo","pareja","padre"], tags: ["cocina","gourmet","juegos"], why: "El regalo que se juega en la mesa de Reyes.", query: "pack salsas picantes regalo", points: ["15 salsas del mundo","Para amantes del picante","Diversión en la mesa"] },
   { name: "Turrones El Almendro + bombones Lindor", img: "images/28.jpg", cat: "gourmet", price: 1, priceLabel: "Menos de 25 €", for: ["abuelos","madre","padre","amigo"], tags: ["gourmet"], why: "El detalle dulce que nunca sobra en Navidad.", query: "turron El Almendro bombones Lindor", points: ["Dulce navideño clásico","Turrón y bombones","Detalle para compartir"] },
-  { name: "Vela aromática Marshmallow / de invierno", img: "images/29.jpg", badge: "Última hora", cat: "hogar", price: 1, priceLabel: "Menos de 25 €", for: ["madre","pareja","amigo"], tags: ["hogar"], why: "Las velas festivas subieron un 335% en búsquedas este año.", query: "vela aromatica invierno marshmallow", points: ["Aroma de invierno","Ambiente acogedor","Detalle festivo"] },
+  { name: "Vela aromática Marshmallow / de invierno", img: "images/29.jpg", badge: "Última hora", cat: "hogar", price: 1, priceLabel: "Menos de 25 €", for: ["madre","pareja","amigo"], tags: ["hogar"], why: "Aroma de invierno para el salón.", query: "vela aromatica invierno marshmallow", points: ["Aroma de invierno","Ambiente acogedor","Detalle festivo"] },
   { name: "Agenda Moleskine 2027", img: "images/30.jpg", badge: "Última hora", cat: "hogar", price: 1, priceLabel: "Menos de 25 €", for: ["pareja","amigo","madre","padre"], tags: ["lectura","hogar"], why: "Para empezar el año organizado, un clásico.", query: "Agenda Moleskine 2027", asin: "B0G414BSHZ", points: ["Para organizar 2027","Clásico Moleskine","Para el nuevo año"] },
   { name: "Libro 'La hora antes del alba', Isabel Allende", img: "images/31.jpg", cat: "hogar", price: 1, priceLabel: "Menos de 25 €", for: ["madre","abuelos","pareja"], tags: ["lectura"], why: "Ganadora del Premio Planeta 2026.", query: "La hora antes del alba Isabel Allende libro", asin: "8408328832", points: ["Premio Planeta 2026","Novela de Isabel Allende","Para amantes de la lectura"] },
   { name: "Mancuernas ajustables 2 en 1", img: "images/32.jpg", cat: "deporte", price: 3, priceLabel: "50-100 €", for: ["padre", "pareja", "amigo"], tags: ["deporte"], why: "Dos mancuernas en una: cambias el peso en segundos y entrenas en casa sin ocupar sitio.", query: "mancuernas ajustables", points: ["Peso ajustable en segundos","Dos en una","Entrena en casa"] },
@@ -77,17 +75,19 @@ const PRODUCTS = [
   { name: "Kit de cultivo de hierbas aromáticas", img: "images/51.jpg", cat: "jardin", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "abuelos", "pareja"], tags: ["cocina", "hogar"], why: "Albahaca, perejil y menta frescos en la cocina todo el año, sin ser un experto.", query: "kit cultivo hierbas aromaticas interior", points: ["Albahaca, perejil y menta","Hierbas frescas en casa","Sin ser un experto"] },
   { name: "Set de herramientas de jardinería", img: "images/52.jpg", cat: "jardin", price: 2, priceLabel: "25-50 €", for: ["padre", "abuelos", "madre"], tags: ["hogar"], why: "Todo lo básico para el huerto y las plantas, en una bolsa que se lleva a todas partes.", query: "set herramientas jardineria", points: ["Todo lo básico del huerto","Bolsa para llevar","Para plantas y huerto"] },
   { name: "Luces solares LED para jardín (pack)", img: "images/53.jpg", cat: "jardin", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "padre", "abuelos"], tags: ["hogar"], why: "Se cargan de día y encienden solas de noche: terraza y jardín con ambiente.", query: "luces solares LED jardin pack", points: ["Se cargan con el sol","Encienden solas de noche","Ambiente en terraza"] },
-  { name: "Mando inalámbrico para PS5", img: "images/54.jpg", badge: "★ Más vendido", cat: "videojuegos", price: 3, priceLabel: "50-100 €", for: ["nino", "pareja", "amigo"], tags: ["juegos", "tech"], why: "El mando oficial para jugar en PS5, con vibración háptica y gatillos adaptativos.", query: "mando inalambrico PS5 DualSense", asin: "B08H99BPJN", points: ["Mando oficial PS5","Vibración háptica","Gatillos adaptativos"] },
+  { name: "Mando inalámbrico para PS5", img: "images/54.jpg", badge: "Favorito", cat: "videojuegos", price: 3, priceLabel: "50-100 €", for: ["nino", "pareja", "amigo"], tags: ["juegos", "tech"], why: "El mando oficial para jugar en PS5, con vibración háptica y gatillos adaptativos.", query: "mando inalambrico PS5 DualSense", asin: "B08H99BPJN", points: ["Mando oficial PS5","Vibración háptica","Gatillos adaptativos"] },
   { name: "Auriculares gaming con micrófono", img: "images/55.jpg", cat: "videojuegos", price: 2, priceLabel: "25-50 €", for: ["nino", "amigo", "pareja"], tags: ["juegos", "musica"], why: "Sonido envolvente y micro claro para jugar en equipo sin molestar a nadie.", query: "auriculares gaming microfono", points: ["Sonido envolvente","Micro claro","Juega en equipo sin molestar"] },
-  { name: "Teclado gaming RGB mecánico", img: "images/56.jpg", cat: "videojuegos", price: 3, priceLabel: "50-100 €", for: ["nino", "amigo"], tags: ["juegos", "tech"], why: "Teclas mecánicas y luces RGB: el teclado que quieren todos los gamers.", query: "teclado gaming RGB mecanico", points: ["Teclas mecánicas","Luces RGB","Para gamers"] },
-  { name: "Libro 'Hábitos atómicos', James Clear", img: "images/57.jpg", badge: "★ Más vendido", cat: "libros", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "padre", "pareja", "amigo"], tags: ["lectura"], why: "El libro de hábitos más vendido del mundo: pequeños cambios, grandes resultados.", query: "Habitos atomicos James Clear libro", asin: "8418118032", points: ["Pequeños cambios, grandes resultados","El más vendido del mundo","Para crear hábitos"] },
+  { name: "Teclado gaming RGB mecánico", img: "images/56.jpg", cat: "videojuegos", price: 3, priceLabel: "50-100 €", for: ["nino", "amigo"], tags: ["juegos", "tech"], why: "Teclas mecánicas y luces RGB: para jugar con más precisión.", query: "teclado gaming RGB mecanico", points: ["Teclas mecánicas","Luces RGB","Para gamers"] },
+  { name: "Libro 'Hábitos atómicos', James Clear", img: "images/57.jpg", badge: "Favorito", cat: "libros", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "padre", "pareja", "amigo"], tags: ["lectura"], why: "Pequeños cambios que se notan con el tiempo.", query: "Habitos atomicos James Clear libro", asin: "8418118032", points: ["Pequeños cambios, grandes resultados","Con ejemplos claros","Para crear hábitos"] },
   { name: "Libro 'El principito', edición ilustrada", img: "images/58.jpg", cat: "libros", price: 1, priceLabel: "Menos de 25 €", for: ["nino", "madre", "abuelos"], tags: ["lectura"], why: "El clásico de Saint-Exupéry en edición ilustrada: un regalo para todas las edades.", query: "El principito edicion ilustrada libro", asin: "8498381495", points: ["Edición ilustrada","Clásico de Saint-Exupéry","Para todas las edades"] },
-  { name: "Libro 'La sombra del viento', Carlos Ruiz Zafón", img: "images/59.jpg", cat: "libros", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "padre", "pareja"], tags: ["lectura"], why: "La novela que enamoró a millones de lectores: misterio y Barcelona en estado puro.", query: "La sombra del viento Carlos Ruiz Zafon libro", asin: "8408163353", points: ["Misterio en Barcelona","Novela de Ruiz Zafón","Millones de lectores"] },
+  { name: "Libro 'La sombra del viento', Carlos Ruiz Zafón", img: "images/59.jpg", cat: "libros", price: 1, priceLabel: "Menos de 25 €", for: ["madre", "padre", "pareja"], tags: ["lectura"], why: "Misterio, libros y la Barcelona de posguerra.", query: "La sombra del viento Carlos Ruiz Zafon libro", asin: "8408163353", points: ["Misterio en Barcelona","Novela de Ruiz Zafón","Fácil de regalar"] },
   { name: "Secador de pelo iónico", img: "images/60.jpg", cat: "belleza", price: 3, priceLabel: "50-100 €", for: ["madre", "pareja"], tags: ["belleza"], why: "Secado rápido sin encrespar: pelo suave y con brillo en menos tiempo.", query: "secador pelo ionico", points: ["Secado rápido","Sin encrespamiento","Pelo suave y con brillo"] },
   { name: "Pistola de masaje muscular", img: "images/61.jpg", cat: "belleza", price: 3, priceLabel: "50-100 €", for: ["padre", "madre", "pareja"], tags: ["deporte"], why: "Alivio muscular en casa después del deporte o de un día largo.", query: "pistola masaje muscular", points: ["Alivio muscular en casa","Después del deporte","Para días largos"] },
   { name: "Batidora de vaso potente", img: "images/62.jpg", cat: "hogar", price: 3, priceLabel: "50-100 €", for: ["madre", "padre", "pareja"], tags: ["cocina"], why: "Batidos, cremas y salsas en segundos con vaso grande y fácil de limpiar.", query: "batidora vaso potente", points: ["Batidos y cremas en segundos","Vaso grande","Fácil de limpiar"] },
   { name: "Set de cuchillos de cocina profesionales", img: "images/63.jpg", cat: "hogar", price: 3, priceLabel: "50-100 €", for: ["madre", "padre", "pareja"], tags: ["cocina"], why: "Acero afilado y mango cómodo: el set que convierte cocinar en un placer.", query: "set cuchillos cocina profesionales", points: ["Acero afilado","Mango cómodo","Cocinar con placer"] },
-  { name: "Cámara instantánea Fujifilm Instax", img: "images/64.jpg", cat: "tech", price: 3, priceLabel: "50-100 €", for: ["pareja","amigo","nino"], tags: ["tech","juegos"], why: "Las búsquedas de cámaras instantáneas subieron un 190%.", query: "Fujifilm Instax camara instantanea", points: ["Fotos al instante","Imprime en el momento","Para llevar a todas partes"] },
+  { name: "Cámara instantánea Fujifilm Instax", img: "images/64.jpg", cat: "tech", price: 3, priceLabel: "50-100 €", for: ["pareja","amigo","nino"], tags: ["tech","juegos"], why: "Haces la foto y sale impresa al momento.", query: "Fujifilm Instax camara instantanea", points: ["Fotos al instante","Imprime en el momento","Para llevar a todas partes"] },
+  { name: "Liar's UNO, juego de cartas", img: "images/13.jpg", badge: "Última hora", cat: "juegos", price: 1, priceLabel: "Menos de 25 €", for: ["nino","amigo","pareja"], tags: ["juegos"], why: "El UNO de siempre, pero ahora puedes mentir.", query: "Liar's UNO Mattel", asin: "B0FDH1CS2D", points: ["El UNO con faroles","Para toda la familia","Partidas muy divertidas"] },
+  { name: "Calendario de adviento de maquillaje", img: "images/20.jpg", cat: "belleza", price: 2, priceLabel: "25-50 €", for: ["pareja","amigo","madre"], tags: ["belleza"], why: "24 sorpresas de belleza en un solo regalo.", query: "calendario adviento maquillaje", points: ["Sorpresa cada día","24 días de belleza","Para amantes del maquillaje"] },
 ];
 
 const CAT_LABEL = { tech:"Tecnología", hogar:"Hogar y cocina", juegos:"Juegos", belleza:"Belleza", moda:"Moda", nino:"Niños", gourmet:"Gourmet", deporte:"Deporte", mascotas:"Mascotas", bebes:"Bebés", oficina:"Oficina", musica:"Música", fotografia:"Fotografía", jardin:"Jardín", videojuegos:"Videojuegos", libros:"Libros" };
@@ -138,7 +138,8 @@ function showToast(msg) {
   toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
 }
 
-// Formatea un número con separador de miles español: 194623 -> "194.623"
+// Fotos con fondo propio: llenan el recuadro en vez de flotar sobre él.
+const COVER = new Set([1,2,7,8,10,11,13,14,20,21,22,24,28,29,31,33,40,43,44,53,57,59,63,64].map(n => "images/" + String(n).padStart(2, "0") + ".jpg"));
 
 let lastRendered = [];
 let showAllResults = false;
@@ -150,33 +151,26 @@ function showMoreResults() {
 }
 function render(list, elId) {
   const el = document.getElementById(elId);
-  if (!list.length) { el.innerHTML = "<p class='empty'>No hay coincidencias exactas. Prueba con otro presupuesto o interés.</p>"; return; }
+  if (!list.length) { el.innerHTML = state.favOnly && elId === "results"
+    ? "<p class='empty'>Todavía no has guardado nada. Pulsa el corazón de un regalo y lo tendrás aquí.</p>"
+    : "<p class='empty'>No tenemos nada con esos filtros. Prueba con otra palabra o <button class='link-btn' type='button' onclick='clearFilters()'>quita los filtros</button>.</p>"; return; }
   if (elId === "results") lastRendered = list;
   const shown = (elId === "results" && !showAllResults && list.length > 12) ? list.slice(0, 12) : list;
-  el.innerHTML = shown.map(p => `
+  el.innerHTML = shown.map(p => {
+    const url = "producto/" + slugify(p.name);
+    return `
     <article class="card">
-      <div class="card-top"><span class="badge">${CAT_LABEL[p.cat] || p.cat}</span><span class="price">${p.priceLabel}</span></div>
-      ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
-      <a class="card-img-link" href="producto/${slugify(p.name)}"><img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img"></a>
-      <h3><a href="producto/${slugify(p.name)}">${p.name}</a></h3>
+      <a class="card-img-link" href="${url}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="300" height="300" class="card-img${COVER.has(p.img) ? " cover" : ""}"></a>
+      <button class="fav-btn${isFav(p.name) ? " active" : ""}" type="button" aria-label="Guardar ${esc(p.name)} en favoritos" aria-pressed="${isFav(p.name)}" onclick="toggleFav(PRODUCTS[${PRODUCTS.indexOf(p)}].name, this)">♥</button>
+      <span class="price">${p.priceLabel}</span>
+      <h3><a href="${url}">${p.name}</a></h3>
       <p>${p.why}</p>
-      ${p.for && p.for.length ? `<p class="card-for">Para: ${p.for.map(f => PERSON_LABEL[f] || f).join(" · ")}</p>` : ""}
-      ${p.points && p.points.length ? `<ul class="card-points">${p.points.map(pt => `<li>${pt}</li>`).join("")}</ul>` : ""}
-      <div class="card-actions">
-        <a class="btn primary" href="${productLink(p)}" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon →</a>
-        <button class="btn ghost" onclick="shareProduct('${p.name.replace(/'/g,"")}')">Compartir</button>
-        <button class="btn fav-btn${isFav(p.name) ? " active" : ""}" aria-label="Guardar en favoritos" aria-pressed="${isFav(p.name)}" onclick="toggleFav('${p.name.replace(/'/g,"")}', this)">♥</button>
-      </div>
-    </article>`).join("");
+      <div class="card-actions"><a class="btn primary" href="${productLink(p)}" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver ${esc(p.name)} en Amazon">Ver en Amazon</a></div>
+    </article>`;
+  }).join("");
   if (elId === "results" && !showAllResults && list.length > 12) {
-    el.innerHTML += `<div class="show-more"><button class="btn ghost big" id="showMoreBtn" type="button" onclick="showMoreResults()">Ver las ${list.length - 12} ideas restantes ↓</button></div>`;
+    el.innerHTML += `<div class="show-more"><button class="btn ghost big" id="showMoreBtn" type="button" onclick="showMoreResults()">Ver las ${list.length - 12} ideas que faltan</button></div>`;
   }
-}
-
-function shareProduct(name) {
-  const text = "Idea de regalo para Reyes: " + name + " — " + location.href;
-  const url = "https://wa.me/?text=" + encodeURIComponent(text);
-  window.open(url, "_blank");
 }
 
 function filterList(person, budget, interest) {
@@ -206,7 +200,7 @@ function applyFilters(scroll) {
   render(list, "results");
   document.getElementById("resultCount").textContent = relaxed
     ? "Sin coincidencias exactas · te enseñamos lo más cercano (" + list.length + " ideas)"
-    : list.length + " ideas para ti";
+    : list.length + (list.length === 1 ? " idea" : " ideas") + (state.cat ? " de " + CAT_LABEL[state.cat].toLowerCase() : "");
   // Contador en vivo bajo el buscador del hero (feedback al escribir).
   const hsc = document.getElementById("heroSearchCount");
   if (hsc) {
@@ -229,33 +223,25 @@ function applyFilters(scroll) {
 function setFilter(key, value, btn) {
   // Solo anota la respuesta: no filtra ni baja la página.
   // Los resultados se aplican al pulsar "Ver mis regalos".
-  state[key] = value;
+  const on = state[key] !== value;
+  state[key] = on ? value : "";
   state.cat = "";
-  const group = btn.parentElement;
-  group.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
+  btn.parentElement.querySelectorAll("button").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+  btn.classList.toggle("active", on);
+  btn.setAttribute("aria-pressed", String(on));
   updateQuizButton();
 }
 function updateQuizButton() {
   const btn = document.getElementById("quizResultsBtn");
   if (!btn) return;
   const n = (state.person ? 1 : 0) + (state.budget ? 1 : 0) + (state.interest ? 1 : 0);
-  btn.textContent = n > 0 ? "Ver mis regalos 🎁 (" + n + " de 3)" : "Ver mis regalos 🎁";
+  btn.textContent = n > 0 ? "Ver mis regalos (" + n + " de 3)" : "Ver mis regalos";
 }
 
 function clearQuizUI() {
-  document.querySelectorAll("#quiz .chips button").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll("#quiz .chips button").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
   updateQuizButton();
-}
-function guideFilter(person) {
-  state.person = person; state.budget = ""; state.interest = ""; state.cat = ""; state.favOnly = false;
-  clearQuizUI();
-  applyFilters();
-}
-function guideBudget(price) {
-  state.budget = String(price); state.person = ""; state.interest = ""; state.cat = ""; state.favOnly = false;
-  clearQuizUI();
-  applyFilters();
+  markCat();
 }
 function clearFilters() {
   state = { person:"", budget:"", interest:"", cat:"", search:"", sort:"relevance", favOnly:false };
@@ -273,54 +259,29 @@ function toggleFavFilter(btn) {
 function filterByCat(cat) {
   state.cat = cat; state.person = ""; state.budget = ""; state.interest = ""; state.favOnly = false;
   clearQuizUI();
-  applyFilters();
-  document.getElementById("resultCount").textContent = "Categoría: " + (CAT_LABEL[cat] || cat) + " · " + document.querySelectorAll("#results .card").length + " ideas";
+  applyFilters(false);
 }
-function filterByBudget(price) {
-  state.budget = String(price); state.cat = ""; state.person = ""; state.interest = ""; state.favOnly = false;
-  clearQuizUI();
-  applyFilters();
-  document.getElementById("resultCount").textContent = "Presupuesto seleccionado · " + document.querySelectorAll("#results .card").length + " ideas";
+function showAllAndGo() {
+  clearFilters();
+  document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function showAll() {
   state = { person:"", budget:"", interest:"", cat:"", search:"", sort:"relevance", favOnly:false };
   clearQuizUI();
-  render(PRODUCTS, "results");
+  render(allIdeas(), "results");
   document.getElementById("resultCount").textContent = PRODUCTS.length + " ideas para Reyes";
 }
 
-const CAT_COVER = {
-  tech: "Echo Dot con Alexa",
-  juegos: "Nintendo Switch 2",
-  hogar: "Freidora de aire Cosori 5,7 L",
-  nino: "Peluche interactivo Grogu (Star Wars)",
-  belleza: "Lancôme La Vie Est Belle, eau de parfum",
-  moda: "Reloj Casio Collection clásico",
-  gourmet: "Turrones El Almendro + bombones Lindor",
-  deporte: "Mancuernas ajustables 2 en 1",
-  mascotas: "Cama ortopédica para perro",
-  bebes: "Manta de actividades para bebés",
-  oficina: "Teclado mecánico inalámbrico",
-  musica: "Ukulele soprano para principiantes",
-  fotografia: "Trípode flexible para móvil con mando",
-  jardin: "Kit de cultivo de hierbas aromáticas",
-  videojuegos: "Mando inalámbrico para PS5",
-  libros: "Libro 'Hábitos atómicos', James Clear",
-};
-
 function renderCats() {
-  const el = document.getElementById("catCards");
+  const el = document.getElementById("categorias");
   if (!el) return;
-  el.innerHTML = Object.keys(CAT_LABEL).map(cat => {
-    const items = PRODUCTS.filter(p => p.cat === cat);
-    if (!items.length) return "";
-    const coverName = CAT_COVER[cat];
-    const first = items.find(p => p.name === coverName) || items[0];
-    const n = items.length;
-    return `<button type="button" class="cat-card" onclick="filterByCat('${cat}')">`
-      + `<img src="${first.img}" alt="${CAT_LABEL[cat]}" loading="lazy">`
-      + `<span>${CAT_LABEL[cat]}</span><small>${n} ${n === 1 ? "idea" : "ideas"}</small></button>`;
-  }).join("");
+  el.innerHTML = `<button type="button" data-cat="" onclick="clearFilters()">Todo</button>` + Object.keys(CAT_LABEL)
+    .filter(cat => PRODUCTS.some(p => p.cat === cat))
+    .map(cat => `<button type="button" data-cat="${cat}" onclick="filterByCat('${cat}')">${CAT_LABEL[cat]}</button>`).join("");
+  markCat();
+}
+function markCat() {
+  document.querySelectorAll("#categorias button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
 }
 
 function syncSearchInputs(value) {
@@ -347,13 +308,19 @@ function heroSearchGo() {
   if (res) res.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function favourites() {
+  const top = PRODUCTS.filter(p => p.badge === "Favorito");
+  return top.concat(PRODUCTS.filter(p => p.badge !== "Favorito")).slice(0, 10);
+}
+// Lista general: primero lo que no sale ya arriba, en favoritos.
+function allIdeas() {
+  const fav = favourites();
+  return PRODUCTS.filter(p => !fav.includes(p)).concat(fav);
+}
 function renderTop10() {
   const el = document.getElementById("top10");
   if (!el) return;
-  const top = PRODUCTS.filter(p => p.badge === "★ Más vendido");
-  const rest = PRODUCTS.filter(p => p.badge !== "★ Más vendido");
-  const list = top.concat(rest).slice(0, 10);
-  render(list, "top10");
+  render(favourites(), "top10");
 }
 
 // Enlace personal del Amigo Invisible: el sorteo viaja en la propia URL,
@@ -521,7 +488,7 @@ function countdown() {
   const diff = target - Date.now();
   if (diff <= 0) { el.textContent = "¡Felices Reyes!"; return; }
   const d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000);
-  el.innerHTML = "<span>👑 Faltan <b>" + d + " días</b>, " + h + " h y " + m + " min para Reyes</span>";
+  el.innerHTML = d > 0 ? "Quedan <b>" + d + (d === 1 ? " día" : " días") + "</b> y " + h + " h para Reyes" : "Quedan <b>" + h + " h</b> y " + m + " min para Reyes";
 }
 
 document.addEventListener("keydown", (e) => {
@@ -544,11 +511,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { rootMargin: "-56px 0px 0px 0px" }).observe(heroEl);
   }
 
-  render(PRODUCTS, "results");
+  render(allIdeas(), "results");
   document.getElementById("resultCount").textContent = PRODUCTS.length + " ideas para Reyes";
   renderTop10();
   renderCats();
   revealAmigoFromLink();
+  // Búsqueda en la dirección (?q=kindle), la que anunciamos a Google.
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) onSearchInput(q);
   const si = document.getElementById("searchInput");
   if (si) si.addEventListener("input", () => onSearchInput(si.value));
   const ts = document.getElementById("topSearch");

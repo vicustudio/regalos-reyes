@@ -24,7 +24,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200&q=80">
 <link rel="canonical" href="https://elregalazo.com/">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,11 +44,11 @@
       "@id": "https://elregalazo.com/#faq",
       "mainEntity": [
         {"@type": "Question", "name": "¿Qué regalar para Reyes con menos de 25 €?", "acceptedAnswer": {"@type": "Answer", "text": "Buenas opciones por menos de 25 € son Exploding Kittens, el juego de cartas Liar's UNO, una vela aromática de invierno, una agenda Moleskine 2027 o un kit de matcha para preparar en casa."}},
-        {"@type": "Question", "name": "¿Cuál es el regalo más vendido para Reyes 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Entre los más vendidos están el Echo Dot con Alexa, la Nintendo Switch 2, el Kindle Paperwhite, el juego de mesa Catan y LEGO Botanicals."}},
+        {"@type": "Question", "name": "¿Qué regalos valen para casi cualquiera?", "acceptedAnswer": {"@type": "Answer", "text": "Un Kindle si le gusta leer, un altavoz JBL Flip 7 si va siempre con música, un Echo Dot para casa o un juego de mesa como Catan si sois tres o cuatro."}},
         {"@type": "Question", "name": "¿Cuándo es Reyes 2027?", "acceptedAnswer": {"@type": "Answer", "text": "El Día de Reyes es el 6 de enero de 2027. En España es la segunda gran ronda de regalos después de Navidad."}},
         {"@type": "Question", "name": "¿Cómo elegir un regalo que acierte?", "acceptedAnswer": {"@type": "Answer", "text": "Elige primero para quién es, luego tu presupuesto y después qué le gusta: tecnología, cocina, juegos, lectura, deporte, belleza, música u hogar. Con esas tres respuestas, el recomendador filtra las ideas que encajan."}},
         {"@type": "Question", "name": "¿Qué regalar a última hora para Reyes?", "acceptedAnswer": {"@type": "Answer", "text": "Si vas a última hora, elige regalos baratos y fáciles de encontrar con envío rápido en Amazon: Exploding Kittens, el juego de cartas Liar's UNO, una vela aromática de invierno, un kit de matcha o una agenda Moleskine 2027."}},
-        {"@type": "Question", "name": "¿Cuánto gastar en el amigo invisible?", "acceptedAnswer": {"@type": "Answer", "text": "Lo más habitual en España es gastar entre 20 y 30 € por persona. En esta web tienes muchas ideas por menos de 25 €, como juegos de cartas, velas aromáticas o un kit de matcha, y puedes usar el generador de Amigo Invisible para hacer el sorteo."}},
+        {"@type": "Question", "name": "¿Cuánto gastar en el amigo invisible?", "acceptedAnswer": {"@type": "Answer", "text": "Lo mejor es acordar un tope entre todos antes del sorteo. En esta web puedes poner ese presupuesto al hacerlo y cada persona verá ideas que encajan."}},
         {"@type": "Question", "name": "¿Qué regalar a un niño según su edad?", "acceptedAnswer": {"@type": "Answer", "text": "Para niños de 3 a 6 años funcionan los peluches como Grogu y los juegos sencillos en familia. Para niños de 7 a 12 años aciertan LEGO, los kits de robótica educativa y, si les gustan los coches, el Lamborghini de Hot Wheels."}},
         {"@type": "Question", "name": "¿Se puede devolver un regalo comprado en Amazon?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, Amazon permite devolver la mayoría de los productos en un plazo de 30 días, un plazo que además se amplía en Navidad. Comprueba las condiciones de devolución en la página del producto en Amazon antes de comprar."}}
       ]
@@ -132,7 +132,7 @@
 <header class="topbar">
   <a class="logo" href="/"><img src="/logo.svg" alt="El Regalazo" class="logo-img"></a>
   <nav class="topnav">
-    <a href="#top10Section">Top 10</a>
+    <a href="#top10Section">Favoritos</a>
     <a href="#categorias">Categorías</a>
     <a href="#guias">Guías</a>
     <a href="#amigo">Amigo Invisible</a>
@@ -142,7 +142,7 @@
   <input type="search" id="topSearch" placeholder="Buscar un regalo…" aria-label="Buscar un regalo">
   <button class="icon-btn burger" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu(this)">☰</button>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menú principal" onclick="closeMenu()">
-    <a href="#top10Section">★ Los más vendidos</a>
+    <a href="#top10Section">Nuestros favoritos</a>
     <a href="#categorias">Categorías</a>
     <a href="#guias">Guías para acertar</a>
     <a href="#amigo">Amigo Invisible</a>
@@ -157,46 +157,21 @@
 
 <header class="hero">
   <div class="hero-in">
-    <div>
-      <p class="kicker">Navidad · Reyes · 6 de enero de 2027</p>
-      <h1>¿Qué regalo<br>para <em>Reyes</em>?</h1>
-      <p class="lead">Responde 3 preguntas y te damos ideas que de verdad aciertan: 64 ideas reales, elegidas por persona y presupuesto.</p>
-      <p class="countdown" id="countdown">👑 Calculando la cuenta atrás…</p>
-      <div class="hero-ctas">
-        <a class="btn primary big" href="#quiz">Encontrar mi regalo →</a>
-        <a class="btn hero-secondary big" href="#amigo">Amigo invisible</a>
-      </div>
+    <div class="hero-text">
+      <p class="kicker">Regalos de Reyes 2027</p>
+      <h1>El regalo de Reyes, <em>resuelto</em></h1>
+      <p class="lead">Dinos para quién es y cuánto quieres gastar. Te enseñamos ideas que encajan, con enlace directo a Amazon.</p>
+      <p class="countdown" id="countdown">Reyes es el 6 de enero</p>
       <div class="hero-search">
-        <input type="search" id="heroSearch" placeholder="¿Qué estás buscando? Prueba: kindle, lego, perfume…" aria-label="Buscar un regalo">
-        <button class="btn primary big" type="button" onclick="heroSearchGo()">Buscar</button>
+        <input type="search" id="heroSearch" placeholder="O busca: Kindle, LEGO, perfume" aria-label="Buscar un regalo">
+        <button class="btn hero-secondary" type="button" onclick="heroSearchGo()">Buscar</button>
       </div>
       <button id="heroSearchCount" class="hero-search-count" hidden onclick="heroSearchCountGo()"></button>
-      <div class="hero-chips">
-        <a href="#resultsSection" onclick="guideFilter('madre')">Para madre</a>
-        <a href="#resultsSection" onclick="guideBudget(1)">Menos de 25 €</a>
-        <a href="#top10Section">Top 10 👑</a>
-      </div>
-      <div class="hero-stats">
-        <div><b>64</b><span>ideas seleccionadas</span></div>
-        <div><b>16</b><span>categorías</span></div>
-        <div><b>30 seg</b><span>y tienes tu regalo</span></div>
-      </div>
     </div>
-    <div class="collage" aria-hidden="true">
-      <img src="images/01.jpg" alt="">
-      <img src="images/14.jpg" alt="">
-      <img src="images/64.jpg" alt="">
-    </div>
-  </div>
-</header>
-
-<div class="trust-bar">🔒 Compra segura en Amazon &nbsp;·&nbsp; 🚚 Envío rápido &nbsp;·&nbsp; ↩️ Devoluciones en Amazon &nbsp;·&nbsp; 🎁 64 ideas de regalo</div>
-
-<main id="main">
 <section id="quiz" class="quiz">
-  <h2>Encuentra el regalo en 3 preguntas</h2>
-  <p>Puedes contestar una, dos o las tres.</p>
-  <h3>1 · ¿Para quién es?</h3>
+  <h2>Encuentra tu regalo</h2>
+  <p class="quiz-hint">Contesta una, dos o las tres preguntas.</p>
+  <h3>¿Para quién es?</h3>
   <div class="chips" id="personChips">
     <button onclick="setFilter('person','madre',this)">Madre</button>
     <button onclick="setFilter('person','padre',this)">Padre</button>
@@ -206,7 +181,7 @@
     <button onclick="setFilter('person','abuelos',this)">Abuelos</button>
   </div>
 
-  <h3>2 · ¿Cuánto quieres gastar?</h3>
+  <h3>¿Cuánto quieres gastar?</h3>
   <div class="chips" id="budgetChips">
     <button onclick="setFilter('budget','1',this)">Menos de 25 €</button>
     <button onclick="setFilter('budget','2',this)">25 – 50 €</button>
@@ -214,7 +189,7 @@
     <button onclick="setFilter('budget','4',this)">Más de 100 €</button>
   </div>
 
-  <h3>3 · ¿Qué le gusta?</h3>
+  <h3>¿Qué le gusta?</h3>
   <div class="chips" id="interestChips">
     <button onclick="setFilter('interest','tech',this)">Tecnología</button>
     <button onclick="setFilter('interest','cocina',this)">Cocina</button>
@@ -226,15 +201,16 @@
     <button onclick="setFilter('interest','hogar',this)">Hogar</button>
   </div>
 
-  <button class="btn primary big" id="quizResultsBtn" onclick="applyFilters()">Ver mis regalos 🎁</button>
-  <button class="btn ghost" onclick="showAll()">Ver todas las ideas</button>
+  <button class="btn primary big" id="quizResultsBtn" onclick="applyFilters()">Ver mis regalos</button>
+  <button class="link-btn" type="button" onclick="showAllAndGo()">Ver las 64 ideas</button>
 </section>
+  </div>
+</header>
 
+<main id="main">
 <section id="top10Section">
-  <h2>Los más vendidos 👑</h2>
-  <p>Los regalos más vendidos y buscados de este año. Pulsa en cualquiera para verlo en detalle.</p>
-  <div id="top10" class="grid"></div>
-  <ul class="top10-static" aria-label="Top 10 de regalos más vendidos">
+  <div class="head"><h2>Nuestros favoritos</h2><p>Diez regalos que valen para casi cualquiera.</p></div>
+  <div id="top10" class="grid rail"><noscript><ul class="top10-static" aria-label="Nuestros regalos favoritos">
     <li><a href="/producto/echo-dot-con-alexa">Echo Dot con Alexa</a></li>
     <li><a href="/producto/nintendo-switch-2">Nintendo Switch 2</a></li>
     <li><a href="/producto/kindle-paperwhite-16-gb">Kindle Paperwhite 16 GB</a></li>
@@ -245,64 +221,45 @@
     <li><a href="/producto/mando-inalambrico-para-ps5">Mando inalámbrico para PS5</a></li>
     <li><a href="/producto/libro-habitos-atomicos-james-clear">Libro &#x27;Hábitos atómicos&#x27;, James Clear</a></li>
     <li><a href="/producto/cascos-soundcore-q20i-con-cancelacion-de-ruido">Cascos Soundcore Q20i con cancelación de ruido</a></li>
-  </ul>
+  </ul></noscript></div>
 </section>
 
-<section id="categorias" class="cats-cards">
-  <h2>Compra por categoría</h2>
-  <p>Elige una temática y descubre todas sus ideas.</p>
-  <div id="catCards" class="cat-grid"></div>
-</section>
-
-<section class="how">
-  <h2>Cómo funciona</h2>
-  <div class="steps">
-    <article class="step"><span class="step-num">1</span><h3>Elige para quién es</h3><p>Madre, padre, pareja, niños… y tu presupuesto. O busca directamente lo que tienes en mente.</p></article>
-    <article class="step"><span class="step-num">2</span><h3>Filtra y compara</h3><p>Ve solo las ideas que encajan, con foto, precio orientativo y lo mejor de cada regalo.</p></article>
-    <article class="step"><span class="step-num">3</span><h3>Compra en Amazon</h3><p>Terminas la compra en Amazon con envío rápido y devoluciones. Sin registros ni intermediarios.</p></article>
+<section class="guides" id="guias">
+  <div class="head"><h2>Elige por persona</h2><p>Guías cortas con lo que elegiríamos y por qué.</p></div>
+  <div class="guide-tiles rail">
+    <a class="guide-tile" href="/guias/madre"><span class="tile"><img src="images/18.jpg" alt="" loading="lazy"></span><strong>Para madre</strong><span>Perfume, lectura y decoración</span></a>
+    <a class="guide-tile" href="/guias/padre"><span class="tile"><img src="images/09.jpg" alt="" loading="lazy"></span><strong>Para padre</strong><span>Café, tele y relojes clásicos</span></a>
+    <a class="guide-tile" href="/guias/pareja"><span class="tile"><img src="images/64.jpg" alt="" loading="lazy" class="cover"></span><strong>Para tu pareja</strong><span>Música, café y fotos juntos</span></a>
+    <a class="guide-tile" href="/guias/ninos"><span class="tile"><img src="images/16.jpg" alt="" loading="lazy"></span><strong>Para niños</strong><span>Ideas por edad</span></a>
+    <a class="guide-tile" href="/guias/regalos-para-abuelos"><span class="tile"><img src="images/49.jpg" alt="" loading="lazy"></span><strong>Para abuelos</strong><span>Útiles y fáciles de usar</span></a>
+    <a class="guide-tile" href="/guias/menos-de-25-euros"><span class="tile"><img src="images/12.jpg" alt="" loading="lazy"></span><strong>Menos de 25 €</strong><span>Detalles que no parecen baratos</span></a>
+    <a class="guide-tile" href="/guias/regalos-baratos-reyes"><span class="tile"><img src="images/26.jpg" alt="" loading="lazy"></span><strong>Regalos baratos</strong><span>Más ideas con poco presupuesto</span></a>
+    <a class="guide-tile" href="/guias/ultima-hora-reyes"><span class="tile"><img src="images/28.jpg" alt="" loading="lazy" class="cover"></span><strong>A última hora</strong><span>Qué pedir si vas con prisa</span></a>
+    <a class="guide-tile" href="/guias/que-regalar-en-reyes"><span class="tile"><img src="images/19.jpg" alt="" loading="lazy"></span><strong>Qué regalar en Reyes</strong><span>El repaso completo</span></a>
+    <a class="guide-tile" href="/guias/carta-reyes-magos"><span class="tile"><img src="images/58.jpg" alt="" loading="lazy"></span><strong>Carta a los Reyes</strong><span>Plantilla para imprimir</span></a>
   </div>
 </section>
 
 <section id="resultsSection" class="results">
-  <h2>Ideas para Reyes</h2>
+  <div class="head"><h2>Todas las ideas</h2><p id="resultCount"></p></div>
+  <div class="cat-row" id="categorias" role="group" aria-label="Categorías"></div>
   <div class="toolbar">
-    <input type="search" id="searchInput" placeholder="Buscar un regalo…" aria-label="Buscar un regalo">
-    <select id="sortSelect" aria-label="Ordenar resultados">
-      <option value="relevance">Relevancia</option>
-      <option value="price-asc">Precio: de menor a mayor</option>
-      <option value="price-desc">Precio: de mayor a menor</option>
+    <input class="search-input" type="search" id="searchInput" placeholder="Buscar un regalo" aria-label="Buscar un regalo">
+    <select class="sort-select" id="sortSelect" aria-label="Ordenar resultados">
+      <option value="relevance">Recomendados</option>
+      <option value="price-asc">Más baratos primero</option>
+      <option value="price-desc">Más caros primero</option>
     </select>
-    <button class="btn ghost" id="clearFilters" type="button">Limpiar filtros</button>
-    <button class="btn ghost" id="favChip" type="button">♥ Mis favoritos</button>
+    <button class="btn ghost" id="favChip" type="button" aria-pressed="false">Mis favoritos</button>
+    <button class="link-btn" id="clearFilters" type="button">Quitar filtros</button>
   </div>
-  <p id="resultCount"></p>
   <div class="grid" id="results"></div>
 </section>
 
-<section class="cats">
-  <h2>Por presupuesto</h2>
-  <div class="chips">
-    <button onclick="filterByBudget(1)">Menos de 25 €</button>
-    <button onclick="filterByBudget(2)">25 – 50 €</button>
-    <button onclick="filterByBudget(3)">50 – 100 €</button>
-    <button onclick="filterByBudget(4)">Más de 100 €</button>
-  </div>
-</section>
-
-<section class="why">
-  <h2>Por qué comprar desde aquí</h2>
-  <div class="why-grid">
-    <article class="why-item"><h3>🔒 Compra segura en Amazon</h3><p>El pago y el envío los gestiona Amazon, con su garantía y su atención al cliente. Nosotros solo te ayudamos a elegir.</p></article>
-    <article class="why-item"><h3>🚚 Envío rápido</h3><p>La mayoría de las ideas tienen envío rápido en Amazon: pide hoy y llega antes de Reyes.</p></article>
-    <article class="why-item"><h3>↩️ Devoluciones fáciles</h3><p>Si el regalo no encaja, Amazon permite devolverlo en 30 días, con plazo ampliado en Navidad.</p></article>
-    <article class="why-item"><h3>🎯 Ideas que aciertan</h3><p>Nada de listas infinitas: cada idea está elegida por persona, presupuesto y gustos, y tiene su propia página con todos los detalles.</p></article>
-  </div>
-</section>
-
 <section class="amigo" id="amigo">
-  <h2>Generador de Amigo Invisible 🎁</h2>
-  <p class="amigo-organiza">Escribe los nombres de los participantes, uno por línea, y haz el sorteo. Nadie se regalará a sí mismo y <strong>nadie verá el regalo de los demás</strong>: envía a cada uno su enlace secreto por WhatsApp y al abrirlo verá solo a quién le toca regalar, con ideas de tu presupuesto. También podéis pasar el móvil y que cada uno pulse su nombre.</p>
-  <div class="amigo-organiza">
+  <h2>Sorteo del amigo invisible</h2>
+  <p class="amigo-organiza">Escribe los nombres, haz el sorteo y envía a cada uno su enlace por WhatsApp. Cada persona ve solo a quién le toca regalar, con ideas de vuestro presupuesto.</p>
+  <div class="amigo-organiza amigo-form">
   <textarea id="amigoNames" rows="6" placeholder="Ana&#10;Luis&#10;Marta&#10;Pedro"></textarea>
   <label class="amigo-budget" for="amigoBudget">Presupuesto por regalo
     <select id="amigoBudget">
@@ -320,88 +277,27 @@
 </section>
 
 <section class="buyer-tips" id="consejos">
-  <h2>Antes de comprar, evita estos sustos</h2>
-  <p class="sub">Lo que más repiten los compradores de estos productos en Amazon España.</p>
-  <div class="two">
-    <div class="sustos-panel"><ul class="sustos-list">
-      <li><b>Perfumes:</b> compra solo si lo vende y envía Amazon o la tienda oficial, para evitar imitaciones de vendedores externos.</li>
-      <li><b>Instax:</b> regálala con un pack de película; los carretes se gastan rápido.</li>
-      <li><b>LEGO Botanicals:</b> es un set para montar y exponer, no un juguete infantil.</li>
-    </ul></div>
-    <div class="sustos-panel"><ul class="sustos-list">
-      <li><b>Freidora Cosori:</b> es grande; mide el hueco de la encimera antes de pedirla.</li>
-      <li><b>Catan:</b> brilla con 3 o 4 jugadores; para pareja, mejor un juego de cartas como Exploding Kittens o Liar's UNO.</li>
-      <li><b>Fechas:</b> para Reyes, pide con margen y revisa la entrega estimada en la ficha del producto.</li>
-    </ul></div>
-  </div>
+  <div class="head"><h2>Antes de pedirlo</h2><p>Detalles que conviene saber para no llevarse un chasco.</p></div>
+  <dl class="tips-list">
+    <div><dt>Fechas</dt><dd>Mira la entrega estimada en Amazon antes de pagar. Cambia según el producto y tu código postal.</dd></div>
+    <div><dt>Perfumes</dt><dd>Compra solo si lo vende y envía Amazon o la tienda oficial de la marca.</dd></div>
+    <div><dt>Instax</dt><dd>Regálala con un pack de película. Sin él, no se puede estrenar.</dd></div>
+    <div><dt>Freidora Cosori</dt><dd>Es grande. Mide el hueco de la encimera antes de pedirla.</dd></div>
+    <div><dt>Catan</dt><dd>Es para 3 o 4 jugadores. Para dos, mejor un juego de cartas.</dd></div>
+    <div><dt>LEGO Botanicals</dt><dd>Es para montar y exponer, no un juguete infantil.</dd></div>
+  </dl>
 </section>
 
-<section class="guides" id="guias">
-  <h2>Guías rápidas para acertar</h2>
-  <div class="guide-grid">
-    <article class="guide">
-      <h3>Regalos para madre</h3>
-      <p>Un perfume clásico como Lancôme La Vie Est Belle nunca falla, y LEGO Botanicals es perfecto si le gustan las plantas y la decoración. Para las lectoras, el Kindle Paperwhite es el regalo que más se usa todo el año.</p>
-      <a class="btn ghost" href="/guias/madre">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Regalos para padre</h3>
-      <p>El reloj Casio clásico y el Fire TV Stick 4K Plus son aciertos seguros y sin gastar mucho. Si le gusta la cocina, la freidora de aire Cosori es de lo más regalado en España.</p>
-      <a class="btn ghost" href="/guias/padre">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Regalos para pareja</h3>
-      <p>Para compartir: el altavoz JBL Flip 7 para la música, la cafetera De'Longhi Dedica para los desayunos y la cámara instantánea Instax para guardar los recuerdos juntos.</p>
-      <a class="btn ghost" href="/guias/pareja">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Regalos para niños</h3>
-      <p>De 3 a 6 años: el peluche interactivo de Grogu y juegos sencillos en familia. De 7 a 12 años: LEGO, el kit de robótica Betabot y el Lamborghini de Hot Wheels, que además se puede coleccionar.</p>
-      <a class="btn ghost" href="/guias/ninos">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Regalos por menos de 25 €</h3>
-      <p>No hace falta gastar mucho para acertar: Exploding Kittens y Liar's UNO para jugar en familia, una vela aromática de invierno, un kit de matcha o una agenda Moleskine 2027 para empezar el año.</p>
-      <a class="btn ghost" href="/guias/menos-de-25-euros">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Regalos de última hora para Reyes</h3>
-      <p>¿Vas tarde? Ideas que suelen llegar en 1-2 días con Amazon Prime, y el plan B para el 5 de enero si ya no llegas.</p>
-      <a class="btn ghost" href="/guias/ultima-hora-reyes">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Qué regalar en Reyes</h3>
-      <p>El mapa completo: 64 ideas por persona y por presupuesto, con el quiz de 30 segundos para acertar a la primera.</p>
-      <a class="btn ghost" href="/guias/que-regalar-en-reyes">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Regalos para abuelos</h3>
-      <p>Ideas que usan cada día —Echo Dot, Kindle, manta eléctrica— y juegos para disfrutar con los nietos.</p>
-      <a class="btn ghost" href="/guias/regalos-para-abuelos">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Carta a los Reyes Magos</h3>
-      <p>Plantilla imprimible gratis, cómo escribirla y cuándo enviarla a Correos, con ideas para pedir según la edad.</p>
-      <a class="btn ghost" href="/guias/carta-reyes-magos">Leer la guía completa →</a>
-    </article>
-    <article class="guide">
-      <h3>Regalos baratos para Reyes</h3>
-      <p>Ideas por menos de 25 € que no parecen baratas: juegos de cartas, kit de matcha, vela aromática y más.</p>
-      <a class="btn ghost" href="/guias/regalos-baratos-reyes">Leer la guía completa →</a>
-    </article>
-  </div>
-</section>
-
-<section class="tips" id="faq">
-  <h2>Preguntas frecuentes sobre regalos de Reyes</h2>
-  <p class="note">Pulsa en cada pregunta para ver la respuesta.</p>
+<section class="faq" id="faq">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq-list">
   <details class="faq-item">
     <summary>¿Qué regalar para Reyes con menos de 25 €?</summary>
     <p>Exploding Kittens, el juego de cartas Liar's UNO, una vela aromática de invierno, una agenda Moleskine 2027 o un kit de matcha para preparar en casa.</p>
   </details>
   <details class="faq-item">
-    <summary>¿Cuál es el regalo más vendido para Reyes 2027?</summary>
-    <p>Entre los más vendidos están el Echo Dot con Alexa, la Nintendo Switch 2, el Kindle Paperwhite, el juego de mesa Catan y LEGO Botanicals.</p>
+    <summary>¿Qué regalos valen para casi cualquiera?</summary>
+    <p>Un Kindle si le gusta leer, un altavoz JBL Flip 7 si va siempre con música, un Echo Dot para casa o un juego de mesa como Catan si sois tres o cuatro.</p>
   </details>
   <details class="faq-item">
     <summary>¿Cuándo es Reyes 2027?</summary>
@@ -417,7 +313,7 @@
   </details>
   <details class="faq-item">
     <summary>¿Cuánto gastar en el amigo invisible?</summary>
-    <p>Lo más habitual en España es gastar entre 20 y 30 € por persona. En esta web tienes muchas ideas por menos de 25 € y puedes usar el generador de Amigo Invisible de más arriba para hacer el sorteo.</p>
+    <p>Lo mejor es acordar un tope entre todos antes del sorteo. En esta web puedes poner ese presupuesto al hacerlo y cada persona verá ideas que encajan.</p>
   </details>
   <details class="faq-item">
     <summary>¿Qué regalar a un niño según su edad?</summary>
@@ -427,18 +323,7 @@
     <summary>¿Se puede devolver un regalo comprado en Amazon?</summary>
     <p>Sí, Amazon permite devolver la mayoría de los productos en un plazo de 30 días, un plazo que además se amplía en Navidad. Comprueba las condiciones de devolución en la página del producto en Amazon antes de comprar.</p>
   </details>
-  <p class="note">Actualizado: 22 de diciembre de 2026</p>
-</section>
-
-<section class="tips">
-  <h2>Lo que más se busca este año</h2>
-  <ul>
-    <li><strong>Tech que no falla:</strong> Echo Dot, Kindle Paperwhite y Fire TV Stick.</li>
-    <li><strong>Juegos en familia:</strong> Catan, Exploding Kittens y LEGO Botanicals.</li>
-    <li><strong>Niños:</strong> LEGO, Grogu y kits de robótica educativa.</li>
-    <li><strong>Tendencia 2026:</strong> sets de perfume, velas festivas y cámaras instantáneas.</li>
-  </ul>
-  <p class="note">Los precios en Amazon cambian a diario. Comprueba el precio final en Amazon antes de comprar y ten en cuenta los plazos de entrega para Reyes.</p>
+  </div>
 </section>
 </main>
 
@@ -450,7 +335,7 @@
     </div>
     <nav class="footer-col" aria-label="Tienda">
       <h3>Tienda</h3>
-      <a href="/#top10Section">Los más vendidos</a>
+      <a href="/#top10Section">Nuestros favoritos</a>
       <a href="/#categorias">Categorías</a>
       <a href="/#guias">Guías para acertar</a>
       <a href="/#amigo">Amigo Invisible</a>
@@ -471,12 +356,12 @@
   </div>
   <div class="footer-legal">
     <p>Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplan los requisitos aplicables. Esta web participa en el Programa de Afiliados de Amazon EU. Los enlaces a Amazon son enlaces de afiliado.</p>
-    <p>© <span class="year"></span> El Regalazo · Hecho con ❤️ para no regalar mal</p>
+    <p>© <span class="year"></span> El Regalazo</p>
   </div>
 </footer>
 
 <div id="toast" class="toast" hidden></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script src="/medir.js" defer></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ Con Amazon Prime, la mayoría de los pedidos suele llegar en 1-2 días. Comprueb
 
 ## Páginas
 
-- [Inicio: buscador y recomendador de regalos de Reyes](https://elregalazo.com/): cabecera con buscador, Top 10 de los más vendidos, categorías con foto, quiz en 3 preguntas (para quién, presupuesto, gustos), buscador, orden por precio, favoritos, cuenta atrás para el 6 de enero de 2027, generador secreto de Amigo Invisible, guías por persona y preguntas frecuentes.
+- [Inicio: buscador y recomendador de regalos de Reyes](https://elregalazo.com/): cabecera con buscador, diez favoritos, categorías con foto, quiz en 3 preguntas (para quién, presupuesto, gustos), buscador, orden por precio, favoritos, cuenta atrás para el 6 de enero de 2027, generador secreto de Amigo Invisible, guías por persona y preguntas frecuentes.
 - [Páginas de producto](https://elregalazo.com/producto/echo-dot-con-alexa): una por producto en /producto/<slug>, con foto, descripción, rango de precio, botón de compra en Amazon y 4 productos relacionados de la misma categoría.
 
 ## Contenido
