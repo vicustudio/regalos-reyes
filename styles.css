@@ -265,3 +265,12 @@ section[id],[id]{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;z-index:999;box-shadow:var(--shadow);white-space:nowrap}
 .toast[hidden]{display:none}
+
+/* ---------- Franja de ofertas ---------- */
+.ofertas{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--navy);color:#f7f0d8;border-radius:22px;padding:32px 36px;margin:48px 0}
+.ofertas-fotos{display:flex}
+.ofertas-fotos img{width:130px;height:130px;object-fit:contain;background:#fff;border-radius:var(--r);padding:8px;border:3px solid var(--navy)}
+.ofertas-fotos img+img{margin-left:-34px}
+.ofertas h2{color:#fff;margin:0 0 8px}
+.ofertas p{margin:0 0 18px;color:#d5deef;max-width:34rem}
+@media(max-width:760px){.ofertas{grid-template-columns:1fr;gap:20px;padding:24px 20px}.ofertas-fotos img{width:96px;height:96px}.ofertas .btn{width:100%}}
