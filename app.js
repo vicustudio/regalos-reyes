@@ -1,7 +1,7 @@
 // Regalos Reyes — recomendador
 // Para activar la afiliación: pon tu tag aquí, p. ej. "tutienda-21"
 // y en Amazon Afiliados. Sin tag, los enlaces van a la búsqueda de Amazon.es.
-const AFFILIATE_TAG = "atpgym-21";
+const AFFILIATE_TAG = "elregalazo-21";
 
 function amazonLink(query) {
   const url = "https://www.amazon.es/s?k=" + encodeURIComponent(query);
